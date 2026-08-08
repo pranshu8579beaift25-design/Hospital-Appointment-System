@@ -4,9 +4,18 @@
     box-sizing: border-box;
 }
 
+:root{
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
 body{
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f9fafb;
+    background-color: var(--background-color);
 }
 
 nav{
@@ -14,13 +23,14 @@ nav{
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background: #fff;
-    border-bottom:1px solid #E5E7EB;
+    background: var(--surface-color);
+    border-bottom:1px solid var(--border-color);
     padding:18px 8%;
+    position: relative;
 }
 
 .logo h1{
-    color:#2563EB;
+    color: var(--primary-color);
     font-size:1.8em;
     cursor:pointer;
     font-weight: 700;
@@ -38,15 +48,15 @@ nav{
 
 .nav-links a{
     text-decoration: none;
-    color: #1F2937;
+    color: var(--secondary-color);
     font-weight: 600;
     font-size: 1em;
     transition: .3s;   
 }
 
 .login-btn button{
-    background-color: #2563EB;
-    color: white;
+    background-color: var(--primary-color);
+    color: var(--background-color);
     border: none ;
     padding: 10px 22px;
     border-radius: 8px;
@@ -57,15 +67,20 @@ nav{
 }
 
 .login-btn button:hover{
-    background:#1a45bc;
-    transform: translateY(-1px);
+    background: var(--primary-hover);
+    transform: translateY(-3px);
 }
+
 
 .menu-hamb{
     display : none;
     font-size: 2rem;
     cursor: pointer;
-    color: #1F2937;
+    color: var(--secondary-color);
+}
+
+.mobile-login{
+    display : none;
 }
 
 @media (max-width:992px){
@@ -80,4 +95,35 @@ nav{
     .login-btn{
         display: none;
     }
+
+    .nav-links.open{
+        display: block;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 220px ;
+        background : var(--surface-color);
+        padding : 20px;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .nav-links.open ul {
+    flex-direction: column;
+    gap: 20px;
+    }
+
+    .mobile-login {
+        display: block;
+        margin-top: 20px;
+        width: 100%;
+        background-color: var(--primary-color);
+        font-weight: 900;
+        padding:10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        color: var(--background-color);
+        border: none;
+    }
+    
 }
