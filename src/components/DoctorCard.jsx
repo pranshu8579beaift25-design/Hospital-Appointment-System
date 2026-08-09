@@ -1,25 +1,27 @@
 import "./DoctorCard.css"
+import { Link } from "react-router-dom";
 
 function DoctorCard({doctor}){
     return(
-        <section className="doctor-card">
-            <img
-                src={doctor.image} alt={doctor.name}className="doctor-image"/>
+        <Link  to={`/doctor/${doctor.id}`}>
+            <section className="doctor-card">
+                <img
+                    src={doctor.image} alt={doctor.name}className="doctor-image"/>
 
-            <h3 className="doctor-name">{doctor.name}</h3>
-            
-            <p className="specialization">{doctor.specialization}</p>
+                <h3 className="doctor-name">{doctor.name}</h3>
+                
+                <p className="specialization">{doctor.specialization}</p>
 
-            <p className="doctor-hospital">{doctor.hospital}</p>
+                <p className="doctor-hospital">{doctor.hospital}</p>
 
-            {/* <div className="doctor-info">
-                <span>⭐️{doctor.ratting}</span>
-                <span>{doctor.experience}</span>
-            </div> */}
+                {/* <div className="doctor-info">
+                    <span>⭐️{doctor.ratting}</span>
+                    <span>{doctor.experience}</span>
+                </div> */}
 
-            <button className="doctor-appoint">Book Appointment</button>
-        </section>
-
+                <button className="doctor-appoint">Book Appointment</button>
+            </section>
+        </Link>
     )
 }
 
