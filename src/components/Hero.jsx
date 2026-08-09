@@ -10,7 +10,7 @@ function Hero() {
 
                 <p> Compare specialists from trusted hospitals,check availability, and book appointmentswithin minutes. </p>
 
-                <button>Book Appointment</button>
+                <button>📆  Book Appointment</button>
             </div>
 
             <div className="hero-image">

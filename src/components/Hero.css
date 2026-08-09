@@ -1,11 +1,21 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 :root{
-    --primary-color:#2563EB;
-    --secondary-color:#1F2937;
-    --background-color:#F9FAFB;
-    --surface-color:#FFFFFF;
-    --border-color:#E5E7EB;
-    --primary-hover:#184FE4;
-    --text-light:#6B7280;
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
 }
 
 .hero{
