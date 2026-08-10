@@ -43,7 +43,6 @@ body{
     line-height:1.7;
     color:var(--text-light);
     margin-bottom:35px;
-    max-width: 500px;
 }
 
 .hero-content button{

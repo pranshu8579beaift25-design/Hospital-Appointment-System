@@ -1,0 +1,154 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+:root{
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
+.appointment-section{
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.doc-info{
+    display: flex;
+    background: #ffd8e0;
+    border-radius: 15px;
+    padding: 20px;
+    gap: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    margin-bottom: 35px;
+    align-items: center;
+}
+
+.met-form{
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 40px;
+}
+
+.appointment-image img{
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 1;
+}
+
+.appointment-doctor-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 2;
+}
+
+.appointment-doctor-info h1{
+    font-size: 34px;
+    color: var(--secondary-color);
+}
+
+.appointment-doctor-info h3{
+    color:var(--primary-color);
+    font-size:24px;
+}
+
+.doctor-hospital{
+    color:#666663;
+    font-size:18px;
+}
+
+.appointment-form{
+    background: rgb(223, 239, 255);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label{
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.form-group input, .form-group select, .form-group textarea{
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid black;
+}
+
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 6px rgba(37,99,235,.25);
+}
+
+
+.out-button{
+    display: flex;
+    justify-content: center;
+}
+
+.appointment-btn{
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    padding: 15px 40px;
+    border-radius: 10px;
+    border: none;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.appointment-btn:hover{
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.form-group textarea{
+    resize: none;
+}
+
+@media(max-width:768px){
+
+    .appointment-section{
+        width:95%;
+    }
+
+    .appointment-form{
+        padding:25px;
+    }
+
+    .appointment-section h1{
+        font-size:30px;
+    }
+
+    .doc-info{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .appointment-section h1{
+        font-size: 25px;
+    }
+}

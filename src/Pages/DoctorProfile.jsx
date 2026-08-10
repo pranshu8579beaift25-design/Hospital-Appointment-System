@@ -65,7 +65,8 @@ function DoctorProfile() {
                     <div className="info-card">
                         <h4>Experience</h4>
 
-                        <p>{doctor.experience}</p>
+                        <p>{doctor.
+                        experience}</p>
                     </div>
 
                     <div className="info-card">
