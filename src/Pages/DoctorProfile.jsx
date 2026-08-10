@@ -1,55 +1,96 @@
-import Data from "../data/doctors.json"
-import "./DoctorProfile.css"
-import { useParams } from "react-router-dom";
+import "./DoctorProfile.css";
+import { useParams, Link } from "react-router-dom";
+import Data from "../data/doctors.json";
+import { useEffect } from "react";
 
 function DoctorProfile() {
 
     const { id } = useParams();
 
-    const doctor = Data.find((doc) => Number(id) === doc.id);
+    const doctor = Data.find((doc) => doc.id === Number(id));
 
-    if(!doctor){
-      return <h2>Doctor Not Found</h2>
+    useEffect(() => {
+    window.scrollTo(0, 0);
+    }, []);
+    
+    if (!doctor) {
+        return <h2>Doctor Not Found</h2>;
     }
 
     return (
-      <div className="doctor-profile-container">
 
-        <div className="doctor-profile-card">
+        <div className="doctor-profile-container">
 
-          <div className="doctor-left">
-            <img src={doctor.image} alt={doctor.name} className="profile-image"/>
-          </div>
+            <Link to="/" className="back-btn">← Back to Doctors</Link>
 
-          <div className="doctor-right">
-            <h1>{doctor.name}</h1>
+            <div className="profile">
 
-            <p className="specialization"> {doctor.specialization}</p>
+                <div className="profile-image-section">
 
-            <p><strong>Hospital:</strong> {doctor.hospital}</p>
+                    <img src={doctor.image} alt={doctor.name} className="profile-image"/>
 
-            <p>  <strong>Location:</strong> {doctor.location}</p>
+                </div>
 
-            <p className="rating"><strong>Ratings:</strong>⭐ {doctor.rating}</p>
-            
-            <p><strong>Experience:</strong> {doctor.experience}</p>
+                <div className="profile-info">
+                    <h1>{doctor.name}</h1>
 
-            <p><strong>Qualification:</strong> {doctor.qualification}</p>
+                    <h3>{doctor.specialization}</h3>
 
-            <p><strong>Consultation Fee:</strong> ₹{doctor.consultationFee}</p>
+                    <p className="hospital">{doctor.hospital} 📍{doctor.location}</p>
 
-            <p><strong>Available:</strong>🟢 {doctor.availability}</p>
-            <div className="about-doctor">
-              <h2>About Doctor</h2>
-              <p>{doctor.bio}</p>
+                    <p className="rating"><strong>Ratings : </strong>⭐ {doctor.rating}</p>
+
+                    <p className="availability">🟢 {doctor.availability}</p>
+                </div>
+
             </div>
-            <button className="book-btn">Book Appointment</button>
-          
-          </div>
-        </div>
-      </div>);
+
+            <div className="about-section">
+                <h2>About Doctor</h2>
+
+                <p>{doctor.bio}</p>
+            </div>
+
+            <div className="info-section">
+                <h2>Doctor's Information</h2>
+
+                <div className="info-grid">
+
+                    <div className="info-card">
+                        <h4>Qualification</h4>
+
+                        <p>{doctor.qualification}</p>
+                    </div>
+
+                    <div className="info-card">
+                        <h4>Experience</h4>
+
+                        <p>{doctor.experience}</p>
+                    </div>
+
+                    <div className="info-card">
+                        <h4>Consultation Fee</h4>
+
+                        <p>₹ {doctor.consultationFee}</p>
+                    </div>
+
+                    <div className="info-card">
+                        <h4>Hospital Contact</h4>
+
+                        <p>{doctor.hospitalPhone}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div className="button-section">
+                <Link to={`/book/${doctor.id}`}>
+                    <button className="book-btn"> Book Appointment</button>
+                </Link>
+            </div>
+
+        </div>);
 }
-
-
 
 export default DoctorProfile;

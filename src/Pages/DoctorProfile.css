@@ -1,0 +1,195 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
+.doctor-profile-container{
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.back-btn{
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.back-btn:hover{
+    color: var(--primary-hover);
+}
+
+.profile{
+    margin-top: 25px;
+    display: flex;
+    gap: 50px;
+    align-items:  center;
+    background : white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.profile-image-section{
+    flex: 1;
+    text-align: center;
+}
+
+.profile-image{
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border-radius: 5px solid black;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    transition: all 1s ease;
+} 
+
+.profile-image:hover{
+    transform: scale(1.1);
+}
+
+.profile-info{
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-info h1{
+    font-size: 38px;
+    color: var(--secondary-color  );
+}
+
+.profile-info h3{
+    font-size: 22px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.hospital{
+    color: #555;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.availability{
+    width: fit-content;
+    background-color: #d1fae5;
+    color: #15803d;
+    padding: 8px 18px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.about-section{
+    margin-top: 35px;
+    background-color: var(--surface-color);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgb(0, 0, 0,.08);
+}
+
+.about-section h2{
+    font-size: 28px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.about-section p{
+    font-size: 17px;
+    color: #555;
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+.info-section{
+    margin-top: 35px;
+}
+
+.info-section h2{
+    font-size: 28px;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.info-card{
+    background: var(--surface-color);
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.info-card h4{
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 18px
+}
+
+.info-card p{
+    color: #555;
+}
+
+.button-section{
+    margin:40px 0;
+    display:flex;
+    justify-content:center;
+}
+
+.book-btn{
+    font-size: 18px;
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    padding: 15px 40px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+    transition: .3s;
+    font-weight: bold;
+}
+
+.book-btn:hover{
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+@media(max-width:768px){
+    .profile{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-info{
+        align-items: center ;
+    }
+
+    .info-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image{
+        width: 180px;
+        height: 180px;
+    }
+}

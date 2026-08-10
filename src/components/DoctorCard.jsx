@@ -19,7 +19,10 @@ function DoctorCard({doctor}){
                     <span>{doctor.experience}</span>
                 </div> */}
 
-                <button className="doctor-appoint">Book Appointment</button>
+
+                <Link to={`/book/${doctor.id}`}>
+                    <button className="doctor-appoint"> Book Appointment</button>
+                </Link>
             </section>
         </Link>
     )
