@@ -1,14 +1,25 @@
 import "./Navbar.css";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const departments = [
+        "Cardiologist",
+        "Neurologist",
+        "Orthopedic",
+        "Dermatologist",
+        "Pediatrician",
+        "General Physician",
+        "Gynecologist",
+        "ENT Specialist"
+        ];
     return (
         <header>
             <nav>
 
                 <div className="logo" >
-                    <h1>MediBook 🩺</h1>
+                    <h1>🏥 MediBook</h1>
                 </div> 
 
                 <div className={`nav-links ${menuOpen ? "open" : ""}`}> 
@@ -25,7 +36,7 @@ function Navbar() {
 
                 <div 
                 className="login-btn">
-                    <button>Login</button>
+                    <Link to="/login"><button className="login-btn">Login</button></Link>
                 </div>
 
                 <div className="menu-hamb" onClick={() => {setMenuOpen(!menuOpen)

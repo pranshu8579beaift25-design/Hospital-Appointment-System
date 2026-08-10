@@ -24,7 +24,7 @@
 
 .doc-info{
     display: flex;
-    background: #ffd8e0;
+    background: #fcd4d4;
     border-radius: 15px;
     padding: 20px;
     gap: 25px;
@@ -151,4 +151,9 @@
     .appointment-section h1{
         font-size: 25px;
     }
+}
+
+.log-2{
+    display: flex;
+    align-items: center;
 }

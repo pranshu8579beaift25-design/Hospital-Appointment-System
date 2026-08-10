@@ -4,6 +4,8 @@ import DoctorProfile from "./Pages/DoctorProfile";
 import Footer from "./components/Footer"
 import { Routes, Route } from "react-router-dom";
 import BookAppointment from "./Pages/BookAppointment";
+import Login from "./Pages/Login"
+import Doctors from "./Pages/DoctorsPage"
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/doctor/:id" element={<DoctorProfile />} />
         <Route path="/book/:id" element={<BookAppointment/>}/>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/doctors" element={<Doctors/>}/>
       </Routes>
 
     <Footer/>

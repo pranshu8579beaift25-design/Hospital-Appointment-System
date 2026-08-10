@@ -1,0 +1,37 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
+.home-doctors-section{
+    width:90%;
+    max-width:1300px;
+    margin:80px auto;
+}
+
+.doctors-heading{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.doctors-heading h2{
+    font-size:clamp(1.8rem,3vw,3rem);
+    color:var(--secondary-color);
+    margin-bottom:15px;
+}
+
+.doctors-heading p{
+    font-size:clamp(1rem,1.5vw,1.25rem);
+    color:#6B7280;
+    margin-bottom:35px;
+}

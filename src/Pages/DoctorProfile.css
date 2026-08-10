@@ -20,17 +20,6 @@
     margin: 40px auto;
 }
 
-.back-btn{
-    text-decoration: none;
-    color: var(--primary-color);
-    font-weight: bold;
-    font-size: 1rem;
-}
-
-.back-btn:hover{
-    color: var(--primary-hover);
-}
-
 .profile{
     margin-top: 25px;
     display: flex;

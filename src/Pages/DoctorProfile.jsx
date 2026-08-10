@@ -10,9 +10,11 @@ function DoctorProfile() {
     const doctor = Data.find((doc) => doc.id === Number(id));
 
     useEffect(() => {
-    window.scrollTo(0, 0);
-    }, []);
-    
+    window.scrollTo({
+        top : 0,
+        behavior : "smooth"}
+    )})
+
     if (!doctor) {
         return <h2>Doctor Not Found</h2>;
     }
@@ -20,8 +22,6 @@ function DoctorProfile() {
     return (
 
         <div className="doctor-profile-container">
-
-            <Link to="/" className="back-btn">← Back to Doctors</Link>
 
             <div className="profile">
 

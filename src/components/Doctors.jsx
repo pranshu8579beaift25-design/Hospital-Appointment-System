@@ -2,19 +2,21 @@ import "./Doctors.css"
 import DoctorCard from "./DoctorCard";
 import Data from "../data/doctors.json"
 
-function Doctors(){
+function Doctors({limit}){
+
+    let totalDocs;
+    if(limit){
+        totalDocs = Data.slice(0,limit);
+    }
+    else{
+        totalDocs = Data
+    }
+
     return(
         <section className="doctors">
 
-            <div className="doctors-heading">
-                <h2>Meet our Specialist</h2>
-
-                <p>Choose from experienced doctors across India's leading hospitals.</p>
-
-            </div>
-
             <div className="doctors-grid">
-                {Data.slice(0,8).map((doctor) =>
+                {totalDocs.map((doctor) =>
                      <DoctorCard key={doctor.id} doctor={doctor}/>)}
             </div>
 

@@ -1,7 +1,7 @@
 import "./BookAppointment.css";
 import Data from "../data/doctors.json"
 import { useParams } from "react-router-dom";
-
+import {useEffect} from "react"
 function BookAppointment(){
 
     const {id} = useParams();
@@ -11,6 +11,13 @@ function BookAppointment(){
     if (!doctor) {
         return <h2>Sorry! Appointment Failed. Doctor Not Found</h2>;
     }
+
+    useEffect(()=> {
+        window.scrollTo({
+            top : 0,
+            behavior : "smooth"
+        })
+    })
 
     return(
 
