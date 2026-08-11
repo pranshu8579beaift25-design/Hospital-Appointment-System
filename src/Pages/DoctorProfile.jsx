@@ -40,7 +40,7 @@ function DoctorProfile() {
 
                     <p className="rating"><strong>Ratings : </strong>⭐ {doctor.rating}</p>
 
-                    <p className="availability">🟢 {doctor.availability}</p>
+                    <p className="availability">🟢 {doctor.availableDays}</p>
                 </div>
 
             </div>

@@ -3,17 +3,16 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false);
     const departments = [
-        "Cardiologist",
-        "Neurologist",
-        "Orthopedic",
-        "Dermatologist",
-        "Pediatrician",
-        "General Physician",
-        "Gynecologist",
-        "ENT Specialist"
-        ];
+    "Cardiologist",
+    "Neurologist",
+    "Orthopedic",
+    "Gynecologist",
+    "General Physician",
+    "Psychiatrist",
+    ];
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [showDepartment, setDepartment] = useState(false);
     return (
         <header>
             <nav>
@@ -24,23 +23,40 @@ function Navbar() {
 
                 <div className={`nav-links ${menuOpen ? "open" : ""}`}> 
                     <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/doctors">Doctors</a></li>
-                        <li><a href="/departments">Departments</a></li>
-                        <li><a href="/appointments">Appointments</a></li>
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        <li><Link to="/">Home</Link></li>
+                        <li><Link to="/doctors">Doctors</Link></li>
+
+                        <li className="menu-department"
+                            onMouseEnter={() => setDepartment(true)}
+                            onMouseLeave={() => setDepartment(false)}
+                            >
+                            <span>Departments</span>
+
+                            {showDepartment &&(
+                                <ul className="department-droper">
+                                
+                                    {departments.map((val,index) => (
+                                        <li key={index}>
+                                            <Link to={`/departments/${val}`}>
+                                                {val}
+                                            </Link>
+                                        </li>
+                                    ))}
+                            </ul>)}
+                        </li>
+
+                        <li><Link to="/appointment">Appointment</Link></li>                        
+                        <li><Link to="/about">About</Link></li>
+                        <li><Link to="/contact">Contact</Link></li>
                     </ul>
                     <button className="mobile-login">Login</button>
                 </div>
 
-                <div 
-                className="login-btn">
-                    <Link to="/login"><button className="login-btn">Login</button></Link>
+                <div className="login-btn">
+                    <Link to="/login">Login</Link>
                 </div>
 
-                <div className="menu-hamb" onClick={() => {setMenuOpen(!menuOpen)
-                    console.log(menuOpen)}}>☰</div>
+                <div className="menu-hamb" onClick={() => {setMenuOpen(!menuOpen)}}>☰</div>
 
         </nav>
         </header>

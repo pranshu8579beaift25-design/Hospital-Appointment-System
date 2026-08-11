@@ -1,5 +1,5 @@
 import "./Hero.css";
-import HeroImage from "../assets/med2.svg";
+import HeroImage from "../assets/med3.svg";
 
 function Hero() {
     return (

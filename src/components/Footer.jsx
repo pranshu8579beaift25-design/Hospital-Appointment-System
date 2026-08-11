@@ -11,13 +11,13 @@ function Footer() {
       <div className="outer">
         <div className="footer-links">
           <a href="/">Home</a>
-          <a href="#doctors">Doctors</a>
+          <a href="doctors">Doctors</a>
           <a href="#">About</a>
           <a href="#">Contact</a>
         </div>
 
         <div className="footer-contact">
-          <p>📍 Chandigarh</p>
+          <p>📍 Bengaluru</p>
           <p>📧 support@medibook.com</p>
           <p>📞 +91 98765 43210</p>
         </div>

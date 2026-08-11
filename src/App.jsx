@@ -6,6 +6,7 @@ import { Routes, Route } from "react-router-dom";
 import BookAppointment from "./Pages/BookAppointment";
 import Login from "./Pages/Login"
 import Doctors from "./Pages/DoctorsPage"
+import DepartmentPage from "./Pages/DepartmentPage";
 
 function App() {
   return (
@@ -19,8 +20,9 @@ function App() {
         <Route path="/book/:id" element={<BookAppointment/>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/doctors" element={<Doctors/>}/>
+        <Route path="/departments/:department" element={<DepartmentPage/>}/>
       </Routes>
-
+      
     <Footer/>
     </div>
   );

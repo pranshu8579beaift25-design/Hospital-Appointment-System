@@ -2,14 +2,15 @@ import "./Doctors.css"
 import DoctorCard from "./DoctorCard";
 import Data from "../data/doctors.json"
 
-function Doctors({limit}){
+function Doctors({limit, department}){
 
-    let totalDocs;
+    let totalDocs=Data;
+    
+    if(department){
+        totalDocs = Data.filter((docs) =>  docs.specialization === department)
+    }
     if(limit){
         totalDocs = Data.slice(0,limit);
-    }
-    else{
-        totalDocs = Data
     }
 
     return(
