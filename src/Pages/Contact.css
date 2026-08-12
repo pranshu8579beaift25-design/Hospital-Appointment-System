@@ -1,0 +1,122 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --primary-color : #2563eb;
+    --secondary-color : #1F2937;
+    --background-color: #F9FAFB;
+    --surface-color: #FFFFFF;
+    --border-color: #E5E7EB;
+    --primary-hover: #184FE4;
+}
+
+.contact-page{
+    padding: 60px 8%;
+    background: #f9f8f8;
+}
+
+.contact-name{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.info-Content h1{
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.info-Content p{
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero-sec{
+    display: flex;
+    background-color: var(--surface-color);
+    padding: 40px;
+    border-radius: 20px;
+    justify-content: space-between;
+    gap: 50px;
+    align-items: flex-start;
+
+}
+
+.sec-one{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 350px;
+}
+
+
+.info-box{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.info-box h3{
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: var(--secondary-color);
+}
+
+.info-box p{
+    color: #666;
+    line-height: 1.5;
+}
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+}
+
+.contact-form input, .contact-form textarea, .contact-form button{
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.sec-one h2{
+    margin-bottom: 15px;
+}
+
+.contact-form h2{
+    margin-bottom: 15px;
+}
+
+.contact-form button{
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: var(--surface-color);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: .3s
+}
+
+.contact-form button:hover{
+    background:var(--primary-hover);
+}
+@media (max-width:768px){
+    .hero-sec{
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .contact-form input, .contact-form textarea, .contact-form button{
+        max-width: 100%;
+    }
+}

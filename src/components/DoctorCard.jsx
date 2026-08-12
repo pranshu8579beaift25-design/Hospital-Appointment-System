@@ -13,6 +13,7 @@ function DoctorCard({doctor}){
                 <p className="specialization">{doctor.specialization}</p>
 
                 <p className="doctor-hospital">{doctor.hospital}</p>
+    
 
                 {/* <div className="doctor-info">
                     <span>⭐️{doctor.ratting}</span>

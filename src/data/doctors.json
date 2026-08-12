@@ -183,7 +183,7 @@
     "consultationFee": 1300,
     "hospitalPhone": "+91-20-4433-7788",
     "bio": "Specialist in women's health and maternity care.",
-    "image": "src/assets/doc8.png",
+    "image": "../doc8.png",
     "address": "Bannerghatta Road, Bengaluru - 560076",
     "availableDays": [
       "Monday",
@@ -233,15 +233,8 @@
     "bio": "Expert in cataract and LASIK surgeries.",
     "image": "https://insider.wellnesshospitals.co.in/files/dr.korem%20anusha.png",
     "address": "Old Airport Road, Bengaluru - 560017",
-    "availableDays": [
-      "Tuesday",
-      "Friday"
-    ],
-    "timeSlots": [
-      "10:00 AM - 11:00 AM",
-      "01:00 PM - 02:00 PM",
-      "04:00 PM - 05:00 PM"
-    ]
+    "availableDays": ["Tuesday", "Friday"],
+    "timeSlots": ["10:00 AM - 11:00 AM", "01:00 PM - 02:00 PM", "04:00 PM - 05:00 PM"]
   },
   {
     "id": 12,

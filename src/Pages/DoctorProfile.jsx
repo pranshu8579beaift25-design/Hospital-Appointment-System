@@ -19,6 +19,9 @@ function DoctorProfile() {
         return <h2>Doctor Not Found</h2>;
     }
 
+    let days = doctor.availableDays.join(", ");
+    let time = doctor.timeSlots.join(", ")
+
     return (
 
         <div className="doctor-profile-container">
@@ -36,11 +39,13 @@ function DoctorProfile() {
 
                     <h3>{doctor.specialization}</h3>
 
-                    <p className="hospital">{doctor.hospital} 📍{doctor.location}</p>
-
                     <p className="rating"><strong>Ratings : </strong>⭐ {doctor.rating}</p>
 
-                    <p className="availability">🟢 {doctor.availableDays}</p>
+                    <p className="hospital">{doctor.hospital} 📍{doctor.location}</p>
+
+                    <p className="availability">Availbale Days : 🟢 {days}</p>
+
+                    <p className="time-slots">Available Time Slots : ⏱ {time}</p>
                 </div>
 
             </div>
@@ -84,6 +89,7 @@ function DoctorProfile() {
                 </div>
 
             </div>
+            
 
             <div className="button-section">
                 <Link to={`/book/${doctor.id}`}>

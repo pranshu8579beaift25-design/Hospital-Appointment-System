@@ -17,7 +17,7 @@ function BookAppointment(){
             top : 0,
             behavior : "smooth"
         })
-    })
+    },[])
 
     return(
 
@@ -60,10 +60,28 @@ function BookAppointment(){
                     <input type="email" placeholder="Enter your Email" required/>
                 </div>
 
+
                 <div className="form-group">
-                    <label>Apointment Date</label>
-                    <input type="date"/>
+                    <label>Appointment Day</label>
+                    <select required>
+                        <option>Select Day</option>
+                        {doctor.availableDays.map((day,index) => (
+                            <option key={index} value={day}>{day}</option>
+                        ))}
+                    </select>
                 </div>
+
+                <div className="form-group">
+                    <label>Appointment Slot</label>
+                    <select required>
+                        <option>Select Time</option>
+                        {doctor.timeSlots.map((val,index) => (
+                            <option key={index} value={val}>{val}</option>
+                        ))}
+                    </select>
+                </div>
+
+                
 
                 <div className="form-group">
                     <label>Gender</label>
@@ -78,6 +96,17 @@ function BookAppointment(){
                 <div className="form-group">
                     <label>Reason for Visit</label>
                     <textarea rows="4" placeholder="Describe your problem"></textarea>
+                </div>
+
+                <div className="appointment-instructions">
+
+                    <h3>📌 Appointment Instructions</h3>
+                        <ul>
+                            <li>Consultation fee will be paid at the hospital billing counter.</li>
+                            <li>Please arrive at least <strong>15 minutes before</strong> your appointment.</li>
+                            <li>Carry a valid <strong>ID proof</strong> for verification.</li>
+                            <li>Collect your appointment slip from the hospital reception before meeting the doctor.</li>
+                        </ul>
                 </div>
 
                 <div className="out-button">

@@ -81,6 +81,7 @@ nav > .nav-links > ul{
     color: var(--secondary-color);
     font-weight: 600;
     transition: .3s;
+    font-size: 1em;
 }
 
 .menu-department span:hover , .nav-links a:active{

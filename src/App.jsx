@@ -7,6 +7,8 @@ import BookAppointment from "./Pages/BookAppointment";
 import Login from "./Pages/Login"
 import Doctors from "./Pages/DoctorsPage"
 import DepartmentPage from "./Pages/DepartmentPage";
+import About from "./Pages/About"
+import Contact from "./Pages/Contact"
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/doctors" element={<Doctors/>}/>
         <Route path="/departments/:department" element={<DepartmentPage/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/contact" element={<Contact/>}></Route>
       </Routes>
       
     <Footer/>

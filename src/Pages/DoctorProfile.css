@@ -74,7 +74,7 @@
     font-weight: 700;
 }
 
-.availability{
+.availability, .time-slots{
     width: fit-content;
     background-color: #d1fae5;
     color: #15803d;

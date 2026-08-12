@@ -12,8 +12,8 @@ function Footer() {
         <div className="footer-links">
           <a href="/">Home</a>
           <a href="doctors">Doctors</a>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
+          <a href="about">About</a>
+          <a href="contact">Contact</a>
         </div>
 
         <div className="footer-contact">
