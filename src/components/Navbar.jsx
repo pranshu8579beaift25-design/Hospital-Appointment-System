@@ -1,6 +1,7 @@
 import "./Navbar.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useRef, useEffect } from "react";
 
 function Navbar() {
     const departments = [
@@ -13,15 +14,59 @@ function Navbar() {
     ];
     const [menuOpen, setMenuOpen] = useState(false);
     const [showDepartment, setDepartment] = useState(false);
+    const [search, setSearch] = useState("")
+    const navigate = useNavigate();
+    const menuRef = useRef(null);
+    
+    function searchImp(){
+        if(search.trim() !== ""){
+            navigate(`/doctors?search=${encodeURI(search)}`)
+        }
+    }
+
+    useEffect(() => {
+    function handleClickOutside(event) {
+        if (
+            menuOpen &&
+            menuRef.current &&
+            !menuRef.current.contains(event.target) &&
+            !event.target.closest(".menu-hamb")
+        ) {
+            setMenuOpen(false);
+        }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+    };
+}, [menuOpen]);
+
+    
+    useEffect(() => {
+    function handleScroll() {
+        setMenuOpen(false);
+    }
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+        window.removeEventListener("scroll", handleScroll);
+    };
+}, []);
+    
+
     return (
         <header>
             <nav>
+                <div className="menu-hamb" onClick={() => {setMenuOpen(!menuOpen)}}>☰</div>
 
                 <div className="logo" >
-                    <h1>🏥 MediBook</h1>
+                    <Link to="/"><h1>MediBook</h1></Link>
                 </div> 
 
-                <div className={`nav-links ${menuOpen ? "open" : ""}`}> 
+               <div ref={menuRef} className={`nav-links ${menuOpen ? "open" : ""}`} >
                     <ul>
                         <li><Link to="/">Home</Link></li>
                         <li><Link to="/doctors">Doctors</Link></li>
@@ -48,14 +93,27 @@ function Navbar() {
                         <li><Link to="/about">About</Link></li>
                         <li><Link to="/contact">Contact</Link></li>
                     </ul>
-                    <button className="mobile-login">Login</button>
+                    <Link to="/login" className="mobile-login-1">Login</Link>
                 </div>
 
-                <div className="login-btn">
-                    <Link to="/login">Login</Link>
-                </div>
+                <div className="nav-actions">
 
-                <div className="menu-hamb" onClick={() => {setMenuOpen(!menuOpen)}}>☰</div>
+                    <div className="nav-search">
+                        <input type="text" placeholder="Search..."
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                            onKeyDown={e => {
+                                if(e.key === "Enter"){
+                                    searchImp();
+                                }
+                            }}
+                        />
+                    </div>
+
+                    <div className="login-btn">
+                        <Link to="/login">Login</Link>
+                    </div>
+                </div>
 
         </nav>
         </header>

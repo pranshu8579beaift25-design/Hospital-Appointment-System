@@ -16,7 +16,7 @@ function DoctorCard({doctor}){
     
 
                 {/* <div className="doctor-info">
-                    <span>⭐️{doctor.ratting}</span>
+                    <span>{doctor.rating}</span>
                     <span>{doctor.experience}</span>
                 </div> */}
 

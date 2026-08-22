@@ -1,5 +1,6 @@
 import "./Hero.css";
 import HeroImage from "../assets/med3.svg";
+import { Link } from "react-router-dom";
 
 function Hero() {
     return (
@@ -10,7 +11,7 @@ function Hero() {
 
                 <p> Compare specialists from trusted hospitals,check availability, and book appointmentswithin minutes. </p>
 
-                <button>📆  Book Appointment</button>
+                <button><Link to="/doctors" className="hero-btn">Explore Doctors</Link></button>
             </div>
 
             <div className="hero-image">

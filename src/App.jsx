@@ -9,11 +9,12 @@ import Doctors from "./Pages/DoctorsPage"
 import DepartmentPage from "./Pages/DepartmentPage";
 import About from "./Pages/About"
 import Contact from "./Pages/Contact"
+import ScrollToTop from "./components/scrollToTop";
 
 function App() {
   return (
     <div>
-
+      <ScrollToTop/>
       <Navbar />
 
       <Routes>

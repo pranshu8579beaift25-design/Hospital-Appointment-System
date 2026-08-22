@@ -1,23 +1,25 @@
 import "./BookAppointment.css";
 import Data from "../data/doctors.json"
-import { useParams } from "react-router-dom";
-import {useEffect} from "react"
+import { useState  , useEffect} from "react";
+import { useParams, useNavigate } from "react-router-dom";
+
 function BookAppointment(){
 
     const {id} = useParams();
+    
+    const navigate = useNavigate();
 
+    
+    const [appointmentDay, setAppointmentDay] = useState("");
+    const [appointmentSlot, setAppointmentSlot] = useState("");
+    const [showConfirmation, setShowConfirmation] = useState(false)
+    const [booked, setBooked] = useState(false);
+    
     const doctor = Data.find((doc) =>Number(id) === doc.id);
 
     if (!doctor) {
         return <h2>Sorry! Appointment Failed. Doctor Not Found</h2>;
     }
-
-    useEffect(()=> {
-        window.scrollTo({
-            top : 0,
-            behavior : "smooth"
-        })
-    },[])
 
     return(
 
@@ -38,8 +40,19 @@ function BookAppointment(){
             </div>
 
 
-            <form className="appointment-form">
+            <form
+                className="appointment-form"
+                onSubmit={(e) => {
+                    e.preventDefault();
 
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                    setShowConfirmation(true);
+                }}
+>
                 <div className="form-group">
                     <label>Patient Name</label>
                     <input type="text" placeholder="Enter your Name" required />
@@ -63,7 +76,7 @@ function BookAppointment(){
 
                 <div className="form-group">
                     <label>Appointment Day</label>
-                    <select required>
+                    <select required value={appointmentDay} onChange={e=> setAppointmentDay(e.target.value)}>
                         <option>Select Day</option>
                         {doctor.availableDays.map((day,index) => (
                             <option key={index} value={day}>{day}</option>
@@ -73,7 +86,7 @@ function BookAppointment(){
 
                 <div className="form-group">
                     <label>Appointment Slot</label>
-                    <select required>
+                    <select required value={appointmentSlot} onChange={e => setAppointmentSlot(e.target.value)}>
                         <option>Select Time</option>
                         {doctor.timeSlots.map((val,index) => (
                             <option key={index} value={val}>{val}</option>
@@ -114,6 +127,69 @@ function BookAppointment(){
                 </div>
 
             </form>
+            {showConfirmation && (
+    <div className="confirmation-overlay">
+
+        <div className="confirmation-box">
+
+            {!booked ? (
+                <>
+                    <h2>Confirm Appointment</h2>
+
+                    <p>
+                        Are you sure you want to confirm your appointment
+                        with <strong>{doctor.name}</strong>?
+                    </p>
+
+                    <p>
+                        <strong>Day:</strong> Coming {appointmentDay}
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong> {appointmentSlot}
+                    </p>
+
+                    <div className="confirmation-buttons">
+
+                        <button
+                            type="button"
+                            onClick={() => setShowConfirmation(false)}
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setBooked(true);
+
+                                setTimeout(() => {
+                                    navigate("/");
+                                }, 2500);
+                            }}
+                        >
+                            Confirm Booking
+                        </button>
+
+                    </div>
+                </>
+            ) : (
+                <div className="conf-page">
+                    <h2>✓ Booking Confirmed</h2>
+
+                    <p>
+                        Your appointment with{" "}
+                        <strong>{doctor.name}</strong> has been confirmed.
+                    </p>
+
+                    <p>Redirecting to Home...</p>
+                </div>
+            )}
+
+        </div>
+
+    </div>
+)}
             
         </div>
 

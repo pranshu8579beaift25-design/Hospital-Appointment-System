@@ -52,7 +52,6 @@ nav > .nav-links > ul{
     font-weight: 600;
     font-size: 1em;
     transition: .3s;   
-    display: inline-block;
 }
 
 .login-btn a{
@@ -126,11 +125,56 @@ nav > .nav-links > ul{
     color: var(--secondary-color);
 }
 
-.mobile-login{
-    display : none;
+.nav-actions{
+    display: flex;
+    gap:20px;
+    align-items: center;
 }
 
-@media (max-width:992px){
+.nav-search{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-search input{
+    padding: 10px 40px 10px 15px;
+    border: 2px solid var(--border-color);
+    width: 260px;
+    font-size: 15px;
+    border-radius: 8px;
+    outline: none;
+    background: rgb(255, 247, 247);
+}
+
+.search-icon{
+    position: absolute;
+    right: 20px;
+    color: #847c7c;
+}
+
+.nav-search input:focus {
+    border:  2px solid var(--primary-color);
+}
+
+.mobile-login-1{
+    display : none;
+    color: white;
+}
+
+@media (max-width:1023px){
+    
+    nav{
+        padding: 12px 5%;
+        gap: 10px;
+        position: relative;
+    }
+
+    .logo{
+        order: 3;
+        flex-shrink: 0;
+    }
+    
     .nav-links{
         display: none;
     }
@@ -146,20 +190,30 @@ nav > .nav-links > ul{
     .nav-links.open{
         display: block;
         position: absolute;
+        top: 0;
         top: 100%;
-        right: 0;
+        left: 0;
         width: 220px ;
+        height: 100vh;
         background : var(--surface-color);
         padding : 20px;
         border-radius: 0 0 10px 10px;
+        z-index: 9000;
+    }
+
+    .menu-hamb{
+        display: block;
+        order: 1;
+        flex-shrink: 0;
+        font-size: 1.8rem;
     }
 
     .nav-links.open ul {
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
     }
 
-    .mobile-login {
+    .mobile-login-1 {
         display: block;
         margin-top: 20px;
         width: 100%;
@@ -169,8 +223,38 @@ nav > .nav-links > ul{
         font-size: 16px;
         cursor: pointer;
         border-radius: 8px;
-        color: var(--background-color);
+        color: white;
         border: none;
+        text-align: center;
+        font-weight: 700;
+    }
+    .nav-search{
+        order: 2;
+        flex : 1;
+        justify-content: center;
+        margin: 0 10px;
+        display: flex;
+        justify-content: center;
+        max-width: 220px;
+        width : 100%
+    }
+
+    .nav-search input{
+        width: 100%;
+        font-size: 14px;
+        padding: 9px 12px;
+    }
+
+    .logo h1{
+        font-size: 1.5rem;
+    }
+
+    .nav-actions{
+        order: 2;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        margin: 0;
     }
     
 }

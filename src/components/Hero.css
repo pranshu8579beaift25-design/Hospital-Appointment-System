@@ -57,6 +57,10 @@ body{
     transition:all .3s ease;
 }
 
+.hero-content a{
+    color: var(--background-color);
+}
+
 .hero-content button:hover{
     background:var(--primary-hover);
     transform:translateY(-3px);

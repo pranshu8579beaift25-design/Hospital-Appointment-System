@@ -8,7 +8,7 @@ function Contact(){
                 <div className="info-Content">
                     <h1>Contact Us</h1>
 
-                    <p>For your every querry or assitance pleease contact us. We 'd love to hear from you. </p>
+                    <p>For your every querry or assistance pleease contact us. We 'd love to hear from you. </p>
                 </div>
             </div>
             
