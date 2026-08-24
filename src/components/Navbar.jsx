@@ -20,28 +20,27 @@ function Navbar() {
     
     function searchImp(){
         if(search.trim() !== ""){
-            navigate(`/doctors?search=${encodeURI(search)}`)
+            navigate(`/doctors?search=${encodeURIComponent(search)}`)
         }
     }
 
     useEffect(() => {
-    function handleClickOutside(event) {
-        if (
-            menuOpen &&
-            menuRef.current &&
-            !menuRef.current.contains(event.target) &&
-            !event.target.closest(".menu-hamb")
-        ) {
-            setMenuOpen(false);
+        function handleClickOutside(event) {
+            if (
+                menuOpen &&
+                menuRef.current &&
+                !menuRef.current.contains(event.target) ) {
+                setMenuOpen(false);
+
+            }
         }
-    }
 
-    document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("mousedown", handleClickOutside);
 
-    return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-    };
-}, [menuOpen]);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [menuOpen]);
 
     
     useEffect(() => {

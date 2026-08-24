@@ -8,7 +8,7 @@ function Doctors({limit, department, search}){
 
     useEffect(() => {
         fetch("/doctors.json").then(response => response.json()).then(Data => setDoctors(Data))
-    },[])
+    })
 
     let totalDocs = Data;
 
