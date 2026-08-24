@@ -1,0 +1,31 @@
+div .no{
+    text-align: center;
+    margin-top: 10vh;
+}
+
+
+.not-found-page {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.not-found-page h1 {
+    font-size: 100px;
+    margin: 0;
+}
+
+.not-found-page h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.not-found-page p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+

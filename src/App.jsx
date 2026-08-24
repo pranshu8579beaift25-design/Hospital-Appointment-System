@@ -10,6 +10,7 @@ import DepartmentPage from "./Pages/DepartmentPage";
 import About from "./Pages/About"
 import Contact from "./Pages/Contact"
 import ScrollToTop from "./components/scrollToTop";
+import PagenotFound from "./Pages/pagenotfound"
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Route path="/departments/:department" element={<DepartmentPage/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<Contact/>}></Route>
+        <Route path="*" element={<PagenotFound/>}></Route>
       </Routes>
       
     <Footer/>
