@@ -3,25 +3,18 @@ import Doctors from "../components/Doctors";
 import "./Home.css";
 
 function Home() {
-  return (
-    <>
-      <Hero />
-
-      <div className="home-doctors-section">
-
-        <div className="doctors-heading">
-          <h2>Meet our Specialist</h2>
-
-          <p>
-            Choose from experienced doctors across India's leading hospitals.
-          </p>
-        </div>
-
-        <Doctors limit={8} />
-
-      </div>
-    </>
-  );
+    return (
+        <main>
+            <Hero />
+            <section className="home-doctors-section">
+                <div className="doctors-heading">
+                    <h2>Meet Our Specialists</h2>
+                    <p>Explore sample doctor profiles across hospitals in India.</p>
+                </div>
+                <Doctors limit={8} />
+            </section>
+        </main>
+    );
 }
 
 export default Home;
