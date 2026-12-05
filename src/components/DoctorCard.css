@@ -1,34 +1,117 @@
 .doctor-card {
-    background: white;
+    min-width: 0;
+    background: #FFFFFF;
     border: 1px solid #E5E7EB;
-    border-radius: 14px;
-    padding: 22px 18px;
-    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: box-shadow .2s, border-color .2s;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, .04);
+    transition: border-color .2s, box-shadow .2s;
 }
-.doctor-card:hover { border-color: #BFDBFE; box-shadow: 0 6px 20px rgba(31,41,55,.07); }
+.doctor-card:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 5px 18px rgba(31, 41, 55, .08);
+}
 .doctor-card a { text-decoration: none; }
-.doctor-image {
-    display: block;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto 16px;
-    border: 3px solid #EFF6FF;
+.doctor-card-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 176px;
+    background: #EFF6FF;
+    border-bottom: 1px solid #E5E7EB;
 }
-.doctor-placeholder { display: grid; place-items: center; background: #EFF6FF; color: #2563EB; font-size: 2rem; }
-.doctor-name { color: #1F2937; font-size: 1.13rem; margin-bottom: 8px; }
-.doctor-card .specialization { color: #2563EB; font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
-.doctor-hospital { color: #6B7280; font-size: .9rem; margin-bottom: 18px; }
-.doctor-info { display: flex; justify-content: space-between; gap: 6px; font-size: .8rem; color: #4B5563; border-top: 1px solid #E5E7EB; padding: 12px 0; margin-top: auto; }
-.doctor-info span:first-child { color: #946200; }
-.doctor-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.doctor-appoint, .doctor-view { display: block; padding: 11px 10px; border-radius: 7px; font-size: .9rem; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
-.doctor-appoint { background: #2563EB; color: white; border: 1px solid #2563EB; }
+.doctor-card .doctor-image {
+    display: block;
+    width: 136px;
+    height: 136px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 4px solid #FFFFFF;
+    margin: 0;
+    box-shadow: 0 2px 7px rgba(31,41,55,.07);
+}
+.doctor-card .doctor-placeholder {
+    display: grid;
+    place-items: center;
+    background: #DBEAFE;
+    color: #93B4E8;
+}
+.doctor-card-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.doctor-card-identity { flex: 1; min-height: 108px; }
+.doctor-card .doctor-name {
+    color: #1F2937;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+.doctor-card .specialization {
+    color: #2563EB;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    text-align: left;
+}
+.doctor-card .doctor-hospital {
+    color: #6B7280;
+    font-size: .86rem;
+    line-height: 1.5;
+    font-weight: 400;
+    text-align: left;
+    margin: 0 0 16px;
+}
+.doctor-card .doctor-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+    align-items: start;
+    border-top: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 13px 0;
+    margin: 0 0 16px;
+}
+.doctor-card .doctor-info > div + div { border-left: 1px solid #E5E7EB; }
+.doctor-card .doctor-info strong, .doctor-card .doctor-rating {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1F2937;
+}
+.doctor-card .doctor-rating { color: #946200; }
+.doctor-card .doctor-info small {
+    display: block;
+    color: #6B7280;
+    font-size: .68rem;
+    margin-top: 5px;
+}
+.doctor-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.doctor-card .doctor-appoint, .doctor-card .doctor-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 8px;
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+}
+.doctor-appoint { background: #2563EB; color: white; border: 1px solid #2563EB; padding: 10px; border-radius: 7px; cursor: pointer; }
 .doctor-appoint:hover { background: #184FE4; }
 .doctor-view { color: #2563EB; background: white; border: 1px solid #BFDBFE; }
 .doctor-view:hover { background: #EFF6FF; }
+.doctor-card a:focus-visible { outline: 2px solid #2563EB; outline-offset: -3px; }
