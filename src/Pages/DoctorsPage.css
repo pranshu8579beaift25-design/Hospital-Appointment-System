@@ -1,39 +1,23 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.comb-docs {
+    padding: 34px 0 36px;
+    background: #F9FAFB;
 }
-
-:root{
-    --primary-color : #2563eb;
-    --secondary-color : #1F2937;
-    --background-color: #F9FAFB;
-    --surface-color: #FFFFFF;
-    --border-color: #E5E7EB;
-    --primary-hover: #184FE4;
+.heading-docs, .comb-docs > h1, .comb-docs > p {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 4%;
+    padding-right: 4%;
 }
-
-.heading-docs h1, .comb-docs h1{
-    font-size: 50px;
-    text-align: center;
-    padding: 20px 30px;
+.heading-docs h1, .comb-docs > h1 {
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    text-align: left;
+    color: #1F2937;
+    margin-bottom: 10px;
 }
-
-.heading-docs p, .comb-docs p{
-    font-size: 22px;
-    font-weight: 500;
-    text-align: center;
-
-}
-
-@media (max-width : 756px){
-    .heading-docs h1, .comb-docs h1{
-    font-size: 28px;
-    text-align: center;
-    padding: 20px 80px;
-}
-
-    .heading-docs p, .comb-docs p{
-    font-size: 18px;
-}
+.heading-docs p, .comb-docs > p {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #6B7280;
+    text-align: left;
 }
