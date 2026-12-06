@@ -117,3 +117,18 @@
     .doctor-card .doctor-image { width: 68px; height: 68px; }
     .doctor-actions { grid-template-columns: 1fr; }
 }
+
+/* Extend the profile link over the card; keep booking independently clickable. */
+.doctor-card { position: relative; cursor: pointer; }
+.doctor-card .doctor-view::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    z-index: 1;
+}
+.doctor-card .doctor-appoint { position: relative; z-index: 2; }
+.doctor-card .doctor-view:focus-visible::after {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+}
