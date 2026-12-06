@@ -6,6 +6,7 @@ const doctors=JSON.parse(readFileSync(new URL("../src/data/doctors.json",import.
 const browser=await chromium.launch({channel:"chrome",headless:true});
 const context=await browser.newContext({viewport:{width:1280,height:900}});
 const page=await context.newPage();
+page.setDefaultTimeout(12000);
 const errors=[],failures=[];
 page.on("pageerror",error=>errors.push(error.message));
 // External portrait availability is outside this project. Verify fallback behavior
@@ -75,7 +76,7 @@ await check("logged-out booking, signup, preserved slot and confirmation",async(
   await page.getByLabel("Confirm password").fill("not-matching");
   await page.getByRole("button",{name:"Create account",exact:true}).click();await visible("Passwords do not match.");
   await page.getByLabel("Confirm password").fill("QA-test-8492");
-  await page.getByRole("button",{name:"Show",exact:true}).click();assert.equal(await page.locator('input[name="password"]').getAttribute("type"),"text");
+  await page.getByRole("button",{name:"Show password",exact:true}).click();assert.equal(await page.locator('input[name="password"]').getAttribute("type"),"text");
   await page.getByRole("button",{name:"Create account",exact:true}).click();
   await page.getByRole("button",{name:/Confirm appointment/}).waitFor();
   assert.ok((await page.locator(".mb-service-summary").first().textContent()).includes(chosen));
