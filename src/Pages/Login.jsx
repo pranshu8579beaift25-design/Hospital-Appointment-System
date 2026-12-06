@@ -23,7 +23,9 @@ export default function Login({ signup = false }) {
         finally {setBusy(false);}
     }
     if (user) return <Navigate to={destination} replace/>;
-    return <main className="mb-page">
+    return <main className="mb-auth-page">
+        <div className="mb-auth-wrap">
+        <div className="mb-auth-top"><Link className="mb-brand" to="/" aria-label="MediBook home"><span className="mb-brand-icon" aria-hidden="true">+</span>MediBook</Link><Link className="mb-auth-home" to="/">← Back to home</Link></div>
         <div className="mb-auth-layout">
             <aside className="mb-auth-intro"><span className="mb-eyebrow">YOUR HEALTH, YOUR PRIORITY</span><h1>Care starts with the right appointment.</h1><p>Find a specialist, choose a time and manage all your visits from your MediBook account.</p><img src={HeroImage} alt="Healthcare illustration"/></aside>
             <form className="mb-auth-form" onSubmit={submit}>
@@ -38,6 +40,7 @@ export default function Login({ signup = false }) {
                 <p className="mb-note">{signup?"Already have an account? ":"New to MediBook? "}<Link to={signup?"/login":"/signup"} state={location.state}>{signup?"Sign in":"Create an account"}</Link></p>
                 <p className="mb-note">Accounts are stored on this device only. Use fictional details and a unique test password.</p>
             </form>
+        </div>
         </div>
     </main>;
 }
