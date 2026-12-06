@@ -29,7 +29,7 @@ export default function Login({ signup = false }) {
         <div className="mb-auth-layout">
             <aside className="mb-auth-intro"><span className="mb-eyebrow">YOUR HEALTH, YOUR PRIORITY</span><h1>Care starts with the right appointment.</h1><p>Find a specialist, choose a time and manage all your visits from your MediBook account.</p><img src={HeroImage} alt="Healthcare illustration"/></aside>
             <form className="mb-auth-form" onSubmit={submit}>
-                <div><span className="mb-eyebrow">MEDIBOOK ACCOUNT</span><h2>{signup?"Create your account":"Welcome back"}</h2><p className="mb-note">{signup?"Get started with your patient portal.":"Sign in to manage your appointments."}</p></div>
+                <div><span className="mb-eyebrow">MEDIBOOK ACCOUNT</span><h2>{signup?"Create your account":"Welcome back"}</h2><p className="mb-note">{signup?"Create a browser-only account using test details and a separate password.":"Sign in to your local MediBook account."}</p></div>
                 {signup && <label className="mb-field">Full name<input name="name" value={form.name} onChange={update} autoComplete="name" placeholder="Enter your full name" required minLength={2} maxLength={70}/></label>}
                 <label className="mb-field">Email address<input type="email" name="email" value={form.email} onChange={update} autoComplete="email" placeholder="Enter your email address" required maxLength={150}/></label>
                 <label className="mb-field">Password<span className="mb-password"><input name="password" type={visible?"text":"password"} value={form.password} onChange={update} autoComplete={signup?"new-password":"current-password"} minLength={signup?8:undefined} required placeholder={signup?"At least 8 characters":"Enter password"}/><button type="button" onClick={()=>setVisible(v=>!v)} aria-label={visible?"Hide password":"Show password"}>{visible?"Hide":"Show"}</button></span></label>
@@ -38,7 +38,6 @@ export default function Login({ signup = false }) {
                 {error && <p role="alert" className="mb-error">{error}</p>}
                 <button className="mb-btn" disabled={busy}>{busy?"Please wait…":signup?"Create account":"Sign in"}</button>
                 <p className="mb-note">{signup?"Already have an account? ":"New to MediBook? "}<Link to={signup?"/login":"/signup"} state={location.state}>{signup?"Sign in":"Create an account"}</Link></p>
-                <p className="mb-note">Local account · Use fictional details and a unique password.</p>
             </form>
         </div>
         </div>
