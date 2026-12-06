@@ -102,3 +102,8 @@ button:disabled { cursor:not-allowed; opacity:.65; }
     .mb-row-actions { align-items:flex-start; width:100%; }
     .mb-photo { width:104px; height:104px; }
 }
+
+.mb-department-card { color:#1F2937; text-decoration:none; transition:border-color .2s,box-shadow .2s; }
+.mb-department-card:hover { border-color:#93B4E8; box-shadow:0 6px 18px rgba(37,99,235,.09); }
+.mb-department-icon { width:46px; height:46px; border-radius:10px; display:grid; place-items:center; color:#2563EB; background:#EFF6FF; }
+.mb-department-link { color:#2563EB; font-size:.88rem; font-weight:600; margin-top:auto; }
