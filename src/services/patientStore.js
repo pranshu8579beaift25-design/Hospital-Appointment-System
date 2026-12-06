@@ -67,6 +67,10 @@ export function availableDates(doctor, now = new Date()) {
     }
     return result;
 }
+export function isPastAppointment(date, now = new Date()) {
+    const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+    return date < today;
+}
 export function formatDate(value) {
     return new Date(value + "T12:00:00").toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
 }
@@ -81,7 +85,7 @@ export function saveAppointment(userId, doctor, date, slot, editId = null) {
     if (!availableDates(doctor).some(d => d.value === date) || !doctor.timeSlots.includes(slot)) throw new Error("Choose an available date and time.");
     const rows = read(localStorage, keys.appointments, []);
     const existing = editId ? rows.find(a => a.id === editId && a.userId === userId && a.status === "Confirmed" && a.doctorId === doctor.id) : null;
-    if (editId && !existing) throw new Error("This appointment cannot be rescheduled.");
+    if (editId && (!existing || isPastAppointment(existing.date))) throw new Error("This appointment cannot be rescheduled.");
     if (rows.some(a => a.id !== editId && a.doctorId === doctor.id && a.date === date && a.slot === slot && a.status === "Confirmed")) throw new Error("This slot has already been booked in this browser. Choose another.");
     const record = { id: existing?.id || crypto.randomUUID(), userId, doctorId: doctor.id, date, slot, status:"Confirmed", createdAt: existing?.createdAt || Date.now() };
     write(localStorage, keys.appointments, existing ? rows.map(a => a.id === existing.id ? record : a) : [...rows, record]);
@@ -92,7 +96,7 @@ export function changeAppointment(userId, id, action) {
     const rows = read(localStorage, keys.appointments, []);
     const record = rows.find(a => a.id === id && a.userId === userId);
     if (!record) throw new Error("Appointment not found.");
-    if (action === "cancel" && record.status === "Confirmed") write(localStorage, keys.appointments, rows.map(a => a.id === id ? { ...a, status:"Cancelled" } : a));
+    if (action === "cancel" && record.status === "Confirmed" && !isPastAppointment(record.date)) write(localStorage, keys.appointments, rows.map(a => a.id === id ? { ...a, status:"Cancelled" } : a));
     else if (action === "delete" && record.status === "Cancelled") write(localStorage, keys.appointments, rows.filter(a => a.id !== id));
     else throw new Error("This action is not available.");
 }

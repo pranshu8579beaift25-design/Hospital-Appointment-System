@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 const questions = [
-    ["How do I book?", "Choose a doctor and sign in to select a date and time."],
+    ["How do I book?", "Choose a doctor, select a date and time, review your appointment, and then sign in to confirm."],
     ["Can I reschedule?", "Open My Appointments and select Reschedule."],
     ["Can I cancel an appointment?", "Open My Appointments and choose Cancel."]
 ];

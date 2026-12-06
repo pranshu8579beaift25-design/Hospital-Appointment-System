@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Navigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { availableDates, bookedTimeSlots, formatDate, listAppointments, saveAppointment } from "../services/patientStore";
+import { availableDates, bookedTimeSlots, formatDate, isPastAppointment, listAppointments, saveAppointment } from "../services/patientStore";
 import Data from "../data/doctors.json";
 import DoctorImage from "../components/DoctorImage";
 
@@ -91,7 +91,7 @@ export default function BookAppointment() {
     const doctor=Data.find(d=>d.id===Number(id));
     if (!doctor) return <main className="mb-page"><div className="mb-panel mb-stack"><h1>Doctor not found</h1><Link className="mb-btn" to="/doctors">Explore doctors</Link></div></main>;
     if (editId&&!user) return <Navigate to="/login" replace state={{from:location.pathname+location.search}}/>;
-    const record=editId?listAppointments(user.id).find(a=>a.id===editId&&a.doctorId===doctor.id&&a.status==="Confirmed"):null;
+    const record=editId?listAppointments(user.id).find(a=>a.id===editId&&a.doctorId===doctor.id&&a.status==="Confirmed"&&!isPastAppointment(a.date)):null;
     const initialDate=record?.date||params.get("date")||"";
     const initialSlot=record?.slot||params.get("slot")||"";
     return <BookingForm key={id+":"+location.search} doctor={doctor} record={record} editing={Boolean(editId)} initialDate={initialDate} initialSlot={initialSlot} initialReview={!editId&&params.get("review")==="1"}/>;
