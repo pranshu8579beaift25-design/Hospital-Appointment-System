@@ -21,7 +21,7 @@ const Account=lazy(()=>import("./Pages/Account"));
 const PageNotFound=lazy(()=>import("./Pages/pagenotfound"));
 
 function WebsiteLayout() {
-    return <><Navbar/><Outlet/><Footer/></>;
+    return <><Navbar/><Suspense fallback={<main className="mb-page" role="status">Loading page…</main>}><Outlet/></Suspense><Footer/></>;
 }
 
 export default function App() {
