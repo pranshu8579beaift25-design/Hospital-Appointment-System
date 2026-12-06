@@ -35,7 +35,7 @@ export default function Dashboard() {
                         {a.status==="Confirmed"&&!past&&<button className="mb-btn mb-outline" onClick={()=>setPending({id:a.id,action:"cancel"})}>Cancel</button>}
                         {a.status==="Cancelled"&&<button className="mb-btn mb-outline" onClick={()=>setPending({id:a.id,action:"delete"})}>Remove</button>}</div>
                     </div></article>;})}
-            <p className="mb-note">Appointments are saved in this browser for demonstration. No hospital reservation is made.</p>
+            <p className="mb-note">Appointments are stored on this device and are not sent to hospitals.</p>
         </section>
         {pending && <div className="mb-modal-backdrop" onClick={()=>setPending(null)}><section className="mb-panel mb-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-action" onClick={e=>e.stopPropagation()}><h2 id="confirm-action">{pending.action==="cancel"?"Cancel appointment?":"Remove appointment?"}</h2><p>{pending.action==="cancel"?"The selected slot will be released in this browser.":"The cancelled record will be deleted from this browser."}</p><div className="mb-actions"><button className="mb-btn mb-outline" autoFocus onClick={()=>setPending(null)}>Keep appointment</button><button className="mb-btn" onClick={confirmAction}>Confirm</button></div></section></div>}
     </main>;
