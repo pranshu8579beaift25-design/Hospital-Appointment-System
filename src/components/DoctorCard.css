@@ -1,91 +1,146 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    text-decoration: none;
-}
-
-:root{
-    --primary-color : #2563eb;
-    --secondary-color : #1F2937;
-    --background-color: #F9FAFB;
-    --surface-color: #FFFFFF;
-    --border-color: #E5E7EB;
-    --primary-hover: #184FE4;
-}
-
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--background-color);
-}
-
-.doctor-card{
-    background-color: var(--surface-color);
-    border-radius : 15px;
-    padding: 25px;
-    text-align: center;
-    box-shadow: 0 5px 25px rgba(0,0,0,.08);
-    transition: all 0.3s ease;
-    border: 2px solid black;
-}
-
-.doctor-card:hover{
-    transform: translateY(-12px);
-    background: rgb(252, 252, 255);
-}
-
-.doctor-image{
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-    margin-bottom: 15px;
-    transition: all 1s ease;
-}
-
-.doctor-image:hover{
-    transform: scale(1.05);
-}
-.doctor-name{
-    text-align: center;
-    font-size: 1.4rem;
-    color: var(--secondary-color );
-    margin-bottom: 8px;
-}
-
-.specialization{
-    color: var(--primary-color);
-    margin-bottom: 8px;
-    font-weight: 600;
-    font-size: 1.3rem;
-}
-
-.doctor-hospital{
-    color: #6B7280;
-    margin-bottom: 18px;
-}
-
-.doctor-info{
+.doctor-card {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
     display: flex;
-    justify-content: space-around;
-    margin-bottom: 20px;
-    color: #555;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(31,41,55,.07);
+    transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-
-.doctor-card button{
-    width: 100%;
-    border: none;
-    background-color: var(--primary-color);
-    padding: 12px;
-    border-radius: 8px;
-    color: var(--surface-color);
+.doctor-card:focus-within {
+    border-color: #93B4E8;
+    box-shadow: 0 5px 18px rgba(37,99,235,.12);
+}
+@media (hover: hover) and (pointer: fine) {
+    .doctor-card:hover {
+        border-color: #93B4E8;
+        transform: translateY(-4px);
+        box-shadow: 0 9px 24px rgba(37,99,235,.14);
+    }
+    .doctor-card:hover .doctor-name { color: #2563EB; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .doctor-card { transition: none; }
+    .doctor-card:hover { transform: none; }
+}
+.doctor-card a, .doctor-card a:visited, .doctor-card a:hover { text-decoration: none; }
+.doctor-card-header {
+    display: grid;
+    grid-template-columns: 88px minmax(0,1fr);
+    gap: 15px;
+    align-items: center;
+    flex: 1;
+    margin-bottom: 16px;
+}
+.doctor-card-photo { display: block; align-self: start; }
+.doctor-card .doctor-image {
+    display: block;
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center top;
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    margin: 0;
+}
+.doctor-card .doctor-placeholder {
+    display: grid;
+    place-items: center;
+    color: #93B4E8;
+}
+.doctor-card .doctor-placeholder svg { width: 48px; height: 48px; }
+.doctor-card-identity { min-width: 0; }
+.doctor-card .doctor-name {
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: #1F2937;
+    margin: 0 0 5px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.doctor-card .specialization {
+    font-size: .88rem;
+    color: #2563EB;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 15px;
+    text-align: left;
+    line-height: 1.35;
+    margin: 0 0 5px;
+}
+.doctor-card .doctor-hospital {
+    font-size: .83rem;
+    color: #6B7280;
+    font-weight: 400;
+    text-align: left;
+    line-height: 1.4;
+    margin: 0;
+}
+.doctor-card-body { display: flex; flex-direction: column; }
+.doctor-card .doctor-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 4px;
+    align-items: start;
+    text-align: center;
+    background: #F9FAFB;
+    border-radius: 7px;
+    padding: 10px 4px;
+    margin: 0 0 14px;
+}
+.doctor-card .doctor-info > div + div { border-left: 1px solid #E5E7EB; }
+.doctor-card .doctor-info strong, .doctor-card .doctor-rating {
+    display: block;
+    color: #1F2937;
+    font-size: .85rem;
+    line-height: 1.35;
+    font-weight: 700;
+}
+.doctor-card .doctor-rating { color: #946200; }
+.doctor-card .doctor-info small {
+    display: block;
+    color: #6B7280;
+    font-size: .72rem;
+    margin-top: 3px;
+}
+.doctor-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 8px; margin-top: auto; }
+.doctor-card .doctor-view, .doctor-card .doctor-appoint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 6px;
+    border-radius: 7px;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+}
+.doctor-appoint { background: #2563EB; color: #FFFFFF; border: 1px solid #2563EB; padding: 10px; border-radius: 7px; cursor: pointer; }
+.doctor-appoint:hover { background: #184FE4; }
+.doctor-view { color: #2563EB; background: #FFFFFF; border: 1px solid #BFDBFE; }
+.doctor-view:hover { background: #EFF6FF; }
+.doctor-card a:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+@media (max-width: 360px) {
+    .doctor-card { padding: 12px; }
+    .doctor-card-header { grid-template-columns: 68px minmax(0,1fr); gap: 10px; }
+    .doctor-card .doctor-image { width: 68px; height: 68px; }
+    .doctor-actions { grid-template-columns: 1fr; }
 }
 
-.doctor-card button:hover{
-    background-color: var(--primary-hover);
+/* Extend the profile link over the card; keep booking independently clickable. */
+.doctor-card { position: relative; cursor: pointer; }
+.doctor-card .doctor-view::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    z-index: 1;
+}
+.doctor-card .doctor-appoint { position: relative; z-index: 2; }
+.doctor-card .doctor-view:focus-visible::after {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
 }
