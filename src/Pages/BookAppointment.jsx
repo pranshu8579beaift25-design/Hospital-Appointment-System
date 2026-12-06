@@ -18,21 +18,38 @@ function BookingForm({ doctor, record, editing }) {
         catch(e) {setError(e.message);setReview(false);}
     }
     if (editing && !record) return <main className="mb-page"><div className="mb-panel mb-stack"><h1>Appointment unavailable</h1><p>This appointment cannot be edited.</p><Link className="mb-btn" to="/dashboard">My appointments</Link></div></main>;
-    return <main className="mb-page">
-        <Link className="mb-back" to={editing?"/dashboard":"/doctor/"+doctor.id}>← {editing?"My appointments":"Doctor profile"}</Link>
-        <div className="mb-page-head"><h1>{editing?"Reschedule appointment":"Book an appointment"}</h1><p>Choose an available date and time for your consultation.</p></div>
-        <div className="mb-columns">
-            <form className="mb-panel mb-stack" onSubmit={e=>{e.preventDefault();setError("");setReview(true);}}>
+    return <main className="mb-page mb-service-page">
+        <nav className="mb-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to={editing?"/dashboard":"/doctor/"+doctor.id}>{editing?"My appointments":"Doctor profile"}</Link><span aria-hidden="true">/</span><span aria-current="page">{editing?"Reschedule":"Booking"}</span></nav>
+        <div className="mb-page-head mb-service-head"><span className="mb-eyebrow">APPOINTMENTS</span><h1>{editing?"Reschedule appointment":"Book an appointment"}</h1><p>Choose a date and time for your consultation.</p></div>
+        <div className="mb-service-grid">
+            <form className="mb-panel mb-service-panel" onSubmit={e=>{e.preventDefault();setError("");setReview(true);}}>
                 <h2>Appointment details</h2>
-                <div className="mb-form-grid"><label className="mb-field">Patient name<input value={user.name} readOnly/></label><label className="mb-field">Email address<input value={user.email} readOnly/></label></div>
-                <label className="mb-field">Appointment date<select value={date} onChange={e=>{setDate(e.target.value);setSlot("");}} required><option value="">Select a date</option>{dates.map(d=><option value={d.value} key={d.value}>{d.label}</option>)}</select></label>
-                <label className="mb-field">Time slot<select value={slot} onChange={e=>setSlot(e.target.value)} required disabled={!date}><option value="">Select a time</option>{doctor.timeSlots.map(t=><option key={t}>{t}</option>)}</select></label>
+                <div className="mb-service-block mb-stack">
+                    <h3>Patient information</h3>
+                    <div className="mb-form-grid"><label className="mb-field">Patient name<input value={user.name} readOnly/></label><label className="mb-field">Email address<input value={user.email} readOnly/></label></div>
+                </div>
+                <div className="mb-service-block mb-stack">
+                    <h3>Appointment schedule</h3>
+                    <label className="mb-field">Appointment date<select value={date} onChange={e=>{setDate(e.target.value);setSlot("");}} required><option value="">Select a date</option>{dates.map(d=><option value={d.value} key={d.value}>{d.label}</option>)}</select></label>
+                    <label className="mb-field">Time slot<select value={slot} onChange={e=>setSlot(e.target.value)} required disabled={!date}><option value="">Select a time</option>{doctor.timeSlots.map(t=><option key={t}>{t}</option>)}</select></label>
+                </div>
                 {error&&<p className="mb-error" role="alert">{error}</p>}
-                <p className="mb-note">Appointments are saved on this device only and are not sent to hospitals. No payment is collected.</p>
-                <button className="mb-btn" disabled={!date||!slot}>Review {editing?"changes":"appointment"} →</button>
+                <div className="mb-service-action"><button className="mb-btn" disabled={!date||!slot}>Review {editing?"changes":"appointment"} →</button></div>
             </form>
-            <aside className="mb-panel mb-stack"><h2>Visit summary</h2><div className="mb-profile-head"><DoctorImage doctor={doctor} className="mb-small-photo"/><div><h3>{doctor.name}</h3><p className="mb-blue">{doctor.specialization}</p><p>{doctor.hospital}</p></div></div><dl className="mb-detail-list"><div><dt>Consultation fee</dt><dd>₹{doctor.consultationFee}</dd></div><div><dt>Experience</dt><dd>{doctor.experience}</dd></div></dl><h3>Selected appointment</h3><p>{date?formatDate(date):"Choose a date"}<br/>{slot||"Choose a time slot"}</p></aside>
+            <aside className="mb-panel mb-service-panel">
+                <h2>Visit summary</h2>
+                <div className="mb-service-block">
+                    <div className="mb-profile-head mb-service-doctor"><DoctorImage doctor={doctor} className="mb-small-photo"/><div className="mb-grow"><h3>{doctor.name}</h3><p className="mb-blue">{doctor.specialization}</p><p>{doctor.hospital}</p></div></div>
+                    <dl className="mb-detail-list"><div><dt>Consultation fee</dt><dd>₹{Number(doctor.consultationFee).toLocaleString("en-IN")}</dd></div><div><dt>Experience</dt><dd>{doctor.experience}</dd></div></dl>
+                </div>
+                <div className="mb-service-block">
+                    <h3>Selected appointment</h3>
+                    <dl className="mb-service-summary" aria-live="polite"><div><dt>Date</dt><dd>{date?formatDate(date):"Not selected"}</dd></div><div><dt>Time</dt><dd>{slot||"Not selected"}</dd></div></dl>
+                </div>
+                <div className="mb-service-action"><Link className="mb-btn mb-outline" to={"/doctor/"+doctor.id}>View doctor profile</Link></div>
+            </aside>
         </div>
+        <p className="mb-note mb-service-note">Appointments are saved on this device only; no hospital reservation or payment is made.</p>
         {review&&<div className="mb-modal-backdrop" onClick={()=>setReview(false)}><section className="mb-panel mb-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}><h2 id="review-title">Confirm {editing?"rescheduling":"appointment"}</h2><p>{doctor.name}<br/>{formatDate(date)}<br/>{slot}</p><p className="mb-note">This will save the appointment on your device; no hospital reservation will be made.</p><div className="mb-actions"><button className="mb-btn mb-outline" autoFocus onClick={()=>setReview(false)}>Go back</button><button className="mb-btn" onClick={confirm}>Confirm</button></div></section></div>}
     </main>;
 }
