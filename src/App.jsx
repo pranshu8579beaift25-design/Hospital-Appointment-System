@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import Footer from "./components/Footer";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import ScrollToTop from "./components/scrollToTop";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -20,16 +20,21 @@ const Dashboard=lazy(()=>import("./Pages/Dashboard"));
 const Account=lazy(()=>import("./Pages/Account"));
 const PageNotFound=lazy(()=>import("./Pages/pagenotfound"));
 
+function WebsiteLayout() {
+    return <><Navbar/><Outlet/><Footer/></>;
+}
+
 export default function App() {
     return <AuthProvider><div className="mb-shell">
-        <ScrollToTop/><Navbar/>
+        <ScrollToTop/>
         <Suspense fallback={<main className="mb-page" role="status">Loading page…</main>}>
             <Routes>
+                <Route path="/login" element={<Login/>}/>
+                <Route path="/signup" element={<Signup/>}/>
+                <Route element={<WebsiteLayout/>}>
                 <Route path="/" element={<Home/>}/>
                 <Route path="/doctor/:id" element={<DoctorProfile/>}/>
                 <Route path="/book/:id" element={<ProtectedRoute><BookAppointment/></ProtectedRoute>}/>
-                <Route path="/login" element={<Login/>}/>
-                <Route path="/signup" element={<Signup/>}/>
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
                 <Route path="/doctors" element={<Doctors/>}/>
                 <Route path="/account" element={<ProtectedRoute><Account/></ProtectedRoute>}/>
@@ -38,8 +43,8 @@ export default function App() {
                 <Route path="/about" element={<About/>}/>
                 <Route path="/contact" element={<Contact/>}/>
                 <Route path="*" element={<PageNotFound/>}/>
+                </Route>
             </Routes>
         </Suspense>
-        <Footer/>
     </div></AuthProvider>;
 }
