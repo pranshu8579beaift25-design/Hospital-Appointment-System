@@ -186,3 +186,29 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .mb-success-details .mb-service-summary dd { max-width:100%; overflow-wrap:anywhere; }
 .mb-success-actions { justify-content:center; width:100%; }
 @media(max-width:480px) { .mb-booking-steps { gap:9px; } .mb-booking-steps li { font-size:.72rem; gap:4px; } .mb-booking-steps li span { width:24px;height:24px; } .mb-success-actions .mb-btn { width:100%; } }
+
+/* Booking page alignment — keep shared contact and account styles unchanged. */
+.mb-booking-page .mb-service-head { text-align: center; margin: 22px 0 24px; }
+.mb-booking-page .mb-service-head h1 { margin: 7px 0 10px; }
+.mb-booking-page .mb-breadcrumb { justify-content: flex-start; width: 100%; padding: 0; background: transparent; border: 0; }
+.mb-booking-page .mb-service-grid { align-items: stretch; }
+.mb-booking-page .mb-service-panel > h2,
+.mb-booking-page .mb-service-block > h3 { text-align: center; }
+.mb-booking-page .mb-service-doctor { align-items: center; }
+.mb-booking-page .mb-service-doctor .mb-grow,
+.mb-booking-page .mb-service-doctor h3,
+.mb-booking-page .mb-service-doctor p { text-align: left; }
+.mb-booking-page .mb-service-doctor h3 { line-height: 1.35; margin-bottom: 3px; }
+.mb-booking-page .mb-service-doctor p { line-height: 1.5; }
+.mb-booking-page .mb-service-panel .mb-field,
+.mb-booking-page .mb-slot-field { text-align: left; }
+.mb-booking-page .mb-service-summary > div { align-items: baseline; }
+.mb-booking-page .mb-detail-list > div { text-align: left; }
+@media (max-width: 560px) {
+    .mb-booking-page .mb-service-head { margin-top: 18px; }
+    .mb-booking-page .mb-detail-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    .mb-booking-page .mb-detail-list > div { padding: 10px; }
+}
+@media (max-width: 360px) {
+    .mb-booking-page .mb-slot-grid { grid-template-columns: 1fr; }
+}
