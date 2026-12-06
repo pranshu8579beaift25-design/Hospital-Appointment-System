@@ -7,6 +7,7 @@ function DoctorCard({ doctor }) {
 
     return (
         <article className="doctor-card">
+            <div className="doctor-card-header">
             <Link className="doctor-card-photo" to={`/doctor/${doctor.id}`} aria-label={`View profile of ${doctor.name}`}>
                 {doctor.image && !imageFailed ?
                     <img src={doctor.image} alt={`${doctor.name} — illustrative portrait`} className="doctor-image" loading="lazy" onError={() => setImageFailed(true)} /> :
@@ -14,12 +15,13 @@ function DoctorCard({ doctor }) {
                         <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="currentColor"/><path d="M10 58v-6a22 22 0 0 1 44 0v6z" fill="currentColor"/></svg>
                     </span>}
             </Link>
-            <div className="doctor-card-body">
                 <div className="doctor-card-identity">
                     <Link to={`/doctor/${doctor.id}`}><h3 className="doctor-name">{doctor.name}</h3></Link>
                     <p className="specialization">{doctor.specialization}</p>
                     <p className="doctor-hospital">{doctor.hospital}</p>
                 </div>
+            </div>
+            <div className="doctor-card-body">
                 <div className="doctor-info">
                     <div><span className="doctor-rating">★ {doctor.rating}</span><small>Rating</small></div>
                     <div><strong>{doctor.experience}</strong><small>Experience</small></div>
