@@ -1,13 +1,4 @@
-import "./pagenotfound.css"
-
-function pagenotFound(){
-    return(
-        <div className="no">
-            <h1>404</h1>
-            <h2>Page Not Found</h2>
-            <p>Sorry, the page you are looking for does not exist.</p>
-        </div>
-    )
+import { Link } from "react-router-dom";
+export default function PageNotFound() {
+    return <main className="mb-page"><section className="mb-panel mb-empty"><span className="mb-eyebrow">ERROR 404</span><h1>Page not found</h1><p>We couldn't find the page you were looking for.</p><Link className="mb-btn" to="/">Return home</Link></section></main>;
 }
-
-export default pagenotFound
