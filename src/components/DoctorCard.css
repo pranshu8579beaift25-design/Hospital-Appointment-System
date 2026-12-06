@@ -7,12 +7,24 @@
     flex-direction: column;
     height: 100%;
     padding: 18px;
-    box-shadow: 0 2px 8px rgba(31,41,55,.05);
-    transition: border-color .2s, box-shadow .2s;
+    box-shadow: 0 3px 10px rgba(31,41,55,.07);
+    transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-.doctor-card:hover {
-    border-color: #BFDBFE;
-    box-shadow: 0 5px 18px rgba(31,41,55,.08);
+.doctor-card:focus-within {
+    border-color: #93B4E8;
+    box-shadow: 0 5px 18px rgba(37,99,235,.12);
+}
+@media (hover: hover) and (pointer: fine) {
+    .doctor-card:hover {
+        border-color: #93B4E8;
+        transform: translateY(-4px);
+        box-shadow: 0 9px 24px rgba(37,99,235,.14);
+    }
+    .doctor-card:hover .doctor-name { color: #2563EB; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .doctor-card { transition: none; }
+    .doctor-card:hover { transform: none; }
 }
 .doctor-card a, .doctor-card a:visited, .doctor-card a:hover { text-decoration: none; }
 .doctor-card-header {
