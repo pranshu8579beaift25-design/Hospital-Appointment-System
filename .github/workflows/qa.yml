@@ -1,0 +1,28 @@
+name: MediBook QA
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test qa/appointments.test.mjs
+      - run: npm run lint
+        continue-on-error: true
+      - run: npm install --no-save --package-lock=false playwright
+      - name: Browser smoke tests
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/medibook-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node qa/browser.mjs
