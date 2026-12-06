@@ -1,23 +1,4 @@
-.comb-docs {
-    padding: 34px 0 36px;
-    background: #F9FAFB;
-}
-.heading-docs, .comb-docs > h1, .comb-docs > p {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-left: 4%;
-    padding-right: 4%;
-}
-.heading-docs h1, .comb-docs > h1 {
-    font-size: clamp(1.9rem, 3vw, 2.7rem);
-    text-align: left;
-    color: #1F2937;
-    margin-bottom: 10px;
-}
-.heading-docs p, .comb-docs > p {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.6;
-    color: #6B7280;
-    text-align: left;
-}
+.comb-docs { padding: 26px 0 30px; background: #F9FAFB; }
+.heading-docs, .comb-docs > h1, .comb-docs > p { width: 92%; max-width: 1320px; margin: 0 auto; }
+.heading-docs h1, .comb-docs > h1 { font-size: clamp(1.9rem, 3vw, 2.7rem); text-align: left; color: #1F2937; margin-bottom: 8px; }
+.heading-docs p, .comb-docs > p { font-size: 1rem; font-weight: 400; line-height: 1.5; color: #6B7280; text-align: left; }
