@@ -6,7 +6,7 @@ function Hero() {
     return (
         <section className="hero">
             <div className="hero-content">
-                <span className="hero-label">YOUR HEALTH, YOUR PRIORITY</span>
+                <span className="hero-label">YOUR HEALTH, OUR CONCERN</span>
                 <h1>Find the right doctor.<br/><span>Book with ease.</span></h1>
                 <p>Explore specialists across hospitals, compare consultation options and choose a convenient appointment.</p>
                 <Link to="/doctors" className="hero-btn">Explore Doctors →</Link>

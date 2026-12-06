@@ -118,8 +118,8 @@
     line-height: 1.25;
     text-align: center;
 }
-.doctor-appoint { background: #DC2626; color: #FFFFFF; border: 1px solid #DC2626; padding: 10px; border-radius: 7px; cursor: pointer; }
-.doctor-appoint:hover { background: #B91C1C; border-color: #B91C1C; }
+.doctor-appoint { background: #2563EB; color: #FFFFFF; border: 1px solid #2563EB; padding: 10px; border-radius: 7px; cursor: pointer; }
+.doctor-appoint:hover { background: #184FE4; border-color: #184FE4; }
 .doctor-view { color: #2563EB; background: #FFFFFF; border: 1px solid #BFDBFE; }
 .doctor-view:hover { background: #EFF6FF; }
 .doctor-card a:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
