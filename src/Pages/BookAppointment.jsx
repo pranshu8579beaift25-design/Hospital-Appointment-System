@@ -32,7 +32,7 @@ function BookingForm({ doctor, record, editing, initialDate, initialSlot, initia
         } catch(e) {setError(e.message);setReview(false);}
     }
     if (editing&&!record) return <main className="mb-page"><div className="mb-panel mb-stack"><h1>Appointment unavailable</h1><p>This appointment cannot be edited.</p><Link className="mb-btn" to="/dashboard">My appointments</Link></div></main>;
-    return <main className="mb-page mb-service-page">
+    return <main className="mb-page mb-service-page mb-booking-page">
         <nav className="mb-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to={editing?"/dashboard":"/doctor/"+doctor.id}>{editing?"My appointments":"Doctor profile"}</Link><span aria-hidden="true">/</span><span aria-current="page">{editing?"Reschedule":"Booking"}</span></nav>
         <div className="mb-page-head mb-service-head"><span className="mb-eyebrow">APPOINTMENTS</span><h1>{editing?"Reschedule appointment":"Book an appointment"}</h1><p>{reviewing?"Review your selected consultation before confirming.":"Choose a convenient date and time for your consultation."}</p></div>
         <ol className="mb-booking-steps" aria-label="Booking progress">
