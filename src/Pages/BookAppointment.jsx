@@ -49,8 +49,8 @@ function BookingForm({ doctor, record, editing }) {
                 <div className="mb-service-action"><Link className="mb-btn mb-outline" to={"/doctor/"+doctor.id}>View doctor profile</Link></div>
             </aside>
         </div>
-        <p className="mb-note mb-service-note">Appointments are saved on this device only; no hospital reservation or payment is made.</p>
-        {review&&<div className="mb-modal-backdrop" onClick={()=>setReview(false)}><section className="mb-panel mb-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}><h2 id="review-title">Confirm {editing?"rescheduling":"appointment"}</h2><p>{doctor.name}<br/>{formatDate(date)}<br/>{slot}</p><p className="mb-note">This will save the appointment on your device; no hospital reservation will be made.</p><div className="mb-actions"><button className="mb-btn mb-outline" autoFocus onClick={()=>setReview(false)}>Go back</button><button className="mb-btn" onClick={confirm}>Confirm</button></div></section></div>}
+        <p className="mb-note mb-service-note">Local booking only · No hospital reservation or payment.</p>
+        {review&&<div className="mb-modal-backdrop" onClick={()=>setReview(false)}><section className="mb-panel mb-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}><h2 id="review-title">Confirm {editing?"rescheduling":"appointment"}</h2><p>{doctor.name}<br/>{formatDate(date)}<br/>{slot}</p><p className="mb-note">Save locally only. No hospital reservation is made.</p><div className="mb-actions"><button className="mb-btn mb-outline" autoFocus onClick={()=>setReview(false)}>Go back</button><button className="mb-btn" onClick={confirm}>Confirm</button></div></section></div>}
     </main>;
 }
 export default function BookAppointment() {

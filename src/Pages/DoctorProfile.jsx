@@ -22,7 +22,7 @@ export default function DoctorProfile() {
     return <main className="mb-page mb-doctor-profile">
         <div className="dp-topline">
             <nav aria-label="Breadcrumb" className="dp-breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/doctors">Doctors</Link><span aria-hidden="true">/</span><span aria-current="page">Profile</span></nav>
-            <span className="dp-disclosure"><ProfileIcon name="info"/> Illustrative profile · No hospital booking</span>
+            <span className="dp-disclosure"><ProfileIcon name="info"/> Illustrative profile</span>
         </div>
 
         <section className="mb-panel dp-overview" aria-label="Doctor overview">

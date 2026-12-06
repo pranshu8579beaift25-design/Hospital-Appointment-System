@@ -34,7 +34,7 @@ export async function registerPatient({ name, email, password, remember }) {
     const cleanName = name.trim(), cleanEmail = emailKey(email);
     if (cleanName.length < 2) throw new Error("Enter a name of at least two characters.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) throw new Error("Enter a valid email address.");
-    if (password.length < 8) throw new Error("Use at least eight characters for your demo password.");
+    if (password.length < 8) throw new Error("Use at least eight characters for your password.");
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     const hash = await passwordHash(password, salt);
     const accounts = read(localStorage, keys.accounts, []);

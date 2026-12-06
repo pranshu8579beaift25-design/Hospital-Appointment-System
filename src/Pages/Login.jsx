@@ -38,7 +38,7 @@ export default function Login({ signup = false }) {
                 {error && <p role="alert" className="mb-error">{error}</p>}
                 <button className="mb-btn" disabled={busy}>{busy?"Please wait…":signup?"Create account":"Sign in"}</button>
                 <p className="mb-note">{signup?"Already have an account? ":"New to MediBook? "}<Link to={signup?"/login":"/signup"} state={location.state}>{signup?"Sign in":"Create an account"}</Link></p>
-                <p className="mb-note">Accounts are stored on this device only. Use fictional details and a unique test password.</p>
+                <p className="mb-note">Local account · Use fictional details and a unique password.</p>
             </form>
         </div>
         </div>
