@@ -1,21 +1,21 @@
-.home-doctors-section { margin: 54px auto 44px; max-width: 1320px; }
+.home-doctors-section { margin: 36px auto 30px; width: 92%; max-width: 1320px; }
 .home-doctors-section .doctors-heading {
-    max-width: 1304px;
-    margin: 0 auto;
-    padding: 0 4%;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
+    margin: 0 0 14px;
 }
 .home-doctors-section .doctors-heading h2 {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
     color: #1F2937;
-    margin: 0 0 10px;
+    margin: 0 0 7px;
 }
-.home-doctors-section .doctors-heading p { font-size: 1rem; color: #6B7280; line-height: 1.6; margin: 0; }
-.home-view-doctors { display: inline-block; color: #2563EB; font-size: .9rem; font-weight: 600; white-space: nowrap; border: 1px solid #BFDBFE; background: white; border-radius: 7px; padding: 11px 15px; }
+.home-doctors-section .doctors-heading p { font-size: 1rem; color: #6B7280; line-height: 1.5; margin: 0; }
+.home-doctors-section .doctors { padding: 0; }
+.home-view-doctors { display: inline-block; color: #2563EB; font-size: .9rem; font-weight: 600; white-space: nowrap; border: 1px solid #BFDBFE; background: #FFFFFF; border-radius: 7px; padding: 10px 14px; text-decoration: none; }
+.home-view-doctors:hover, .home-view-doctors:visited { text-decoration: none; }
 .home-view-doctors:hover { background: #EFF6FF; }
 @media (max-width: 620px) {
     .home-doctors-section .doctors-heading { flex-wrap: wrap; align-items: flex-start; }
