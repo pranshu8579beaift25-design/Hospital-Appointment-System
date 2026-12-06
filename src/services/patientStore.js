@@ -70,6 +70,12 @@ export function availableDates(doctor, now = new Date()) {
 export function formatDate(value) {
     return new Date(value + "T12:00:00").toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
 }
+// Only expose occupied times, never another patient's account or appointment details.
+export function bookedTimeSlots(doctorId, date, editId = null) {
+    return read(localStorage, keys.appointments, [])
+        .filter(a => a.doctorId === doctorId && a.date === date && a.status === "Confirmed" && a.id !== editId)
+        .map(a => a.slot);
+}
 export function saveAppointment(userId, doctor, date, slot, editId = null) {
     if (currentPatient()?.id !== userId) throw new Error("Please sign in again.");
     if (!availableDates(doctor).some(d => d.value === date) || !doctor.timeSlots.includes(slot)) throw new Error("Choose an available date and time.");

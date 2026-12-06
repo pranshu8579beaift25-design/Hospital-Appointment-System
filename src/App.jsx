@@ -10,6 +10,7 @@ import "./styles.css";
 
 const DoctorProfile=lazy(()=>import("./Pages/DoctorProfile"));
 const BookAppointment=lazy(()=>import("./Pages/BookAppointment"));
+const BookingSuccess=lazy(()=>import("./Pages/BookingSuccess"));
 const Login=lazy(()=>import("./Pages/Login"));
 const Signup=lazy(()=>import("./Pages/Signup"));
 const Doctors=lazy(()=>import("./Pages/DoctorsPage"));
@@ -34,7 +35,8 @@ export default function App() {
                 <Route element={<WebsiteLayout/>}>
                 <Route path="/" element={<Home/>}/>
                 <Route path="/doctor/:id" element={<DoctorProfile/>}/>
-                <Route path="/book/:id" element={<ProtectedRoute><BookAppointment/></ProtectedRoute>}/>
+                <Route path="/book/:id" element={<BookAppointment/>}/>
+                <Route path="/booking-success/:id" element={<ProtectedRoute><BookingSuccess/></ProtectedRoute>}/>
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
                 <Route path="/doctors" element={<Doctors/>}/>
                 <Route path="/account" element={<ProtectedRoute><Account/></ProtectedRoute>}/>

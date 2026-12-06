@@ -159,3 +159,28 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 /* Medical red accent for the primary appointment entry points. */
 .mb-btn.mb-booking-btn { background:#DC2626; border-color:#DC2626; }
 .mb-btn.mb-booking-btn:hover { background:#B91C1C; border-color:#B91C1C; }
+
+/* Appointment steps, slot selection and local confirmation. */
+.mb-booking-steps { display:flex; justify-content:center; gap:clamp(10px,4vw,36px); list-style:none; padding:0; margin:0 0 24px; }
+.mb-booking-steps li { display:flex; align-items:center; gap:8px; font-size:.84rem; font-weight:600; color:#64748B; }
+.mb-booking-steps li span { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#E5E7EB; color:#475569; flex-shrink:0; }
+.mb-booking-steps .current { color:#2563EB; }
+.mb-booking-steps .current span { background:#2563EB; color:white; }
+.mb-booking-steps .complete span { background:#DBEAFE; color:#1D4ED8; }
+.mb-slot-field { border:0; margin:0; padding:0; min-width:0; }
+.mb-slot-field legend { font-size:.86rem; font-weight:600; color:#334155; margin-bottom:6px; }
+.mb-slot-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.mb-slot { min-height:44px; padding:9px 6px; border:1px solid #D1D5DB; border-radius:8px; color:#334155; background:white; font:inherit; font-size:.83rem; font-weight:600; cursor:pointer; overflow-wrap:anywhere; }
+.mb-slot:not(:disabled):hover,.mb-slot.selected { background:#EFF6FF; color:#1D4ED8; border-color:#2563EB; }
+.mb-slot:focus-visible { outline:2px solid #2563EB; outline-offset:2px; }
+.mb-slot:disabled { background:#F3F4F6; color:#64748B; border-color:#E5E7EB; cursor:not-allowed; }
+.mb-slot small { display:block; font-weight:400; font-size:.72rem; margin-top:3px; }
+.mb-booking-actions { display:flex; flex-direction:column; gap:10px; }
+.mb-booking-actions .mb-btn:disabled { opacity:.55; cursor:not-allowed; }
+.mb-booking-success { max-width:650px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; }
+.mb-success-mark { width:66px; height:66px; background:#DCFCE7; color:#166534; display:grid; place-items:center; border-radius:50%; }
+.mb-booking-success h1 { font-size:clamp(1.6rem,3vw,2rem); }
+.mb-success-details { width:100%; text-align:left; }
+.mb-success-details .mb-service-summary dd { max-width:100%; overflow-wrap:anywhere; }
+.mb-success-actions { justify-content:center; width:100%; }
+@media(max-width:480px) { .mb-booking-steps { gap:9px; } .mb-booking-steps li { font-size:.72rem; gap:4px; } .mb-booking-steps li span { width:24px;height:24px; } .mb-success-actions .mb-btn { width:100%; } }
