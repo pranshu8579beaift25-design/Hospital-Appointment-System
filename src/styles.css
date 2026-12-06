@@ -1,6 +1,8 @@
 /* Shared visual system: original MediBook blue palette. */
 :root { --primary-color:#2563EB; --primary-hover:#184FE4; --secondary-color:#1F2937; --background-color:#F9FAFB; --surface-color:#FFFFFF; --border-color:#E5E7EB; }
 * { box-sizing:border-box; }
+h1,h2,h3,h4,p,ul,ol,dl { margin:0; }
+.mb-panel ul,.mb-panel ol { padding-left:1.25rem; }
 body { margin:0; background:#F9FAFB; color:#1F2937; font-family:Arial,Helvetica,sans-serif; line-height:1.5; }
 a { text-decoration:none; }
 button,input,select,textarea { font:inherit; }
@@ -48,7 +50,7 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .mb-portrait-fallback { display:grid; place-items:center; color:#93B4E8; }
 .mb-profile-head { display:flex; align-items:center; gap:24px; }
 .mb-profile-head h1 { font-size:clamp(1.65rem,3vw,2.35rem); line-height:1.2; margin-bottom:6px; }
-.mb-blue { color:#2563EB; font-weight:600; }
+.mb-blue,.mb-panel .mb-blue { color:#2563EB; font-weight:600; }
 .mb-detail-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .mb-detail-list > div { background:#F6F7F9; padding:14px; border-radius:8px; overflow-wrap:anywhere; }
 .mb-detail-list dt { color:#64748B; font-size:.78rem; margin-bottom:4px; }
