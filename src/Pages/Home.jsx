@@ -15,7 +15,7 @@ function Home() {
                     </div>
                     <Link className="home-view-doctors" to="/doctors">View All Doctors →</Link>
                 </div>
-                <Doctors limit={8} />
+                <Doctors limit={6} />
             </section>
         </main>
     );
