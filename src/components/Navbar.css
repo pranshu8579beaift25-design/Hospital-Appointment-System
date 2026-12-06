@@ -259,3 +259,10 @@ nav > .nav-links > ul{
     
 }
 
+
+/* Keep navigation and brand links clean without changing their behavior. */
+nav a, nav a:visited, nav a:hover { text-decoration: none; }
+.logo a { display: inline-block; }
+.login-btn a { display: inline-block; }
+.nav-search input { background: #F9FAFB; border-width: 1px; }
+nav a:focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
