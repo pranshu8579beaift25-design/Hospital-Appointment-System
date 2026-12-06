@@ -155,3 +155,7 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .mb-service-note { margin-top:13px; text-align:center; }
 @media(max-width:850px) { .mb-service-grid { grid-template-columns:1fr; gap:14px; } .mb-service-panel { padding:20px; } }
 @media(max-width:480px) { .mb-service-page { padding-top:20px; } .mb-service-panel { padding:16px; } .mb-service-doctor .mb-small-photo { width:64px; height:64px; } }
+
+/* Medical red accent for the primary appointment entry points. */
+.mb-btn.mb-booking-btn { background:#DC2626; border-color:#DC2626; }
+.mb-btn.mb-booking-btn:hover { background:#B91C1C; border-color:#B91C1C; }

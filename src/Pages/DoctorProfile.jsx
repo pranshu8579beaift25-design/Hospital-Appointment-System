@@ -69,7 +69,7 @@ export default function DoctorProfile() {
                     <div className="dp-times">{doctor.timeSlots.map(time => <span key={time}>{time}</span>)}</div>
                 </div>
                 <div className="dp-booking-action">
-                    <Link to={"/book/" + doctor.id} className="mb-btn">Book Appointment <span aria-hidden="true">→</span></Link>
+                    <Link to={"/book/" + doctor.id} className="mb-btn mb-booking-btn">Book Appointment <span aria-hidden="true">→</span></Link>
                 </div>
             </section>
         </div>

@@ -21,7 +21,7 @@ export default function Dashboard() {
     const upcoming = rows.filter(a => a.status === "Confirmed" && new Date(a.date+"T23:59:59") >= new Date()).length;
     const visible = rows.filter(a => filter === "All" || a.status === filter).sort((a,b) => a.date.localeCompare(b.date));
     return <main className="mb-page">
-        <div className="mb-page-head mb-split"><div><span className="mb-eyebrow">PATIENT PORTAL</span><h1>Hello, {user.name}</h1><p>Manage your appointments in one place.</p></div><Link className="mb-btn" to="/doctors">+ Book appointment</Link></div>
+        <div className="mb-page-head mb-split"><div><span className="mb-eyebrow">PATIENT PORTAL</span><h1>Hello, {user.name}</h1><p>Manage your appointments in one place.</p></div><Link className="mb-btn mb-booking-btn" to="/doctors">+ Book appointment</Link></div>
         <div className="mb-stat-grid">{[["Total appointments",rows.length],["Upcoming",upcoming],["Cancelled",rows.filter(a=>a.status==="Cancelled").length]].map(([label,value])=><div className="mb-panel mb-stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
         <section className="mb-panel mb-stack">
             <div className="mb-split"><h2>My appointments</h2><div className="mb-tabs" aria-label="Filter appointments">{["All","Confirmed","Cancelled"].map(t=><button key={t} type="button" aria-pressed={filter===t} className={filter===t?"active":""} onClick={()=>setFilter(t)}>{t}</button>)}</div></div>
