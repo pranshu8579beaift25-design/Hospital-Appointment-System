@@ -8,15 +8,15 @@ function DoctorCard({ doctor }) {
     return (
         <article className="doctor-card">
             <div className="doctor-card-header">
-            <Link className="doctor-card-photo" to={`/doctor/${doctor.id}`} aria-label={`View profile of ${doctor.name}`}>
-                {doctor.image && !imageFailed ?
-                    <img src={doctor.image} alt={`${doctor.name} — illustrative portrait`} className="doctor-image" loading="lazy" onError={() => setImageFailed(true)} /> :
-                    <span className="doctor-image doctor-placeholder" role="img" aria-label="Portrait unavailable">
-                        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="currentColor"/><path d="M10 58v-6a22 22 0 0 1 44 0v6z" fill="currentColor"/></svg>
-                    </span>}
-            </Link>
+                <div className="doctor-card-photo">
+                    {doctor.image && !imageFailed ?
+                        <img src={doctor.image} alt={`${doctor.name} — illustrative portrait`} className="doctor-image" loading="lazy" onError={() => setImageFailed(true)} /> :
+                        <span className="doctor-image doctor-placeholder" role="img" aria-label="Portrait unavailable">
+                            <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="currentColor"/><path d="M10 58v-6a22 22 0 0 1 44 0v6z" fill="currentColor"/></svg>
+                        </span>}
+                </div>
                 <div className="doctor-card-identity">
-                    <Link to={`/doctor/${doctor.id}`}><h3 className="doctor-name">{doctor.name}</h3></Link>
+                    <h3 className="doctor-name">{doctor.name}</h3>
                     <p className="specialization">{doctor.specialization}</p>
                     <p className="doctor-hospital">{doctor.hospital}</p>
                 </div>
@@ -28,8 +28,8 @@ function DoctorCard({ doctor }) {
                     <div><strong>₹{doctor.consultationFee}</strong><small>Consultation</small></div>
                 </div>
                 <div className="doctor-actions">
-                    <Link className="doctor-view" to={`/doctor/${doctor.id}`}>View Profile</Link>
-                    <Link className="doctor-appoint" to={`/book/${doctor.id}`}>Book Appointment</Link>
+                    <Link className="doctor-view" to={`/doctor/${doctor.id}`} aria-label={`View profile of ${doctor.name}`}>View Profile</Link>
+                    <Link className="doctor-appoint" to={`/book/${doctor.id}`} aria-label={`Book appointment with ${doctor.name}`}>Book Appointment</Link>
                 </div>
             </div>
         </article>
