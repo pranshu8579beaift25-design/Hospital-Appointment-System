@@ -1,62 +1,24 @@
-import "./Contact.css"
-
-function Contact(){
-    return(
-        <section className= "contact-page">
-            <div className="contact-name">
-
-                <div className="info-Content">
-                    <h1>Contact Us</h1>
-
-                    <p>For your every querry or assistance pleease contact us. We 'd love to hear from you. </p>
-                </div>
-            </div>
-            
-            <div className="hero-sec">
-                <div className="sec-one">
-                    <h2>Get In Touch</h2>
-
-                    <div className="info-box">
-                        <h3>📍 Address</h3>
-                        <p>XYZ, Bengaluru, India</p>
-                    </div>
-
-                    <div className="info-box">
-                        <h3>📞 Phone</h3>
-                        <p>+91 98765 43210</p>
-                    </div>
-
-                    <div className="info-box">
-                        <h3>📧 Email</h3>
-                        <p>support@medibook.com</p>
-                    </div>
-
-                    <div className="info-box">
-                        <h3>🕒 Working Hours</h3>
-                        <p>Monday - Saturday</p>
-                        <p>9:00 AM - 5:00 PM</p>
-                    </div>
-
-                </div>
-
-                <form className="contact-form">
-                    <h2>Send us a Message</h2>
-
-                    <input type="text" placeholder="Enter your Name" required />
-
-                    <input type="email" placeholder="Enter your Email" required/>
-
-                    <input type="text" placeholder="Subject" required/>
-
-                    <textarea rows="5" placeholder="Write your message...." required/>
-
-                    <button type="submit">Send Message</button>
-                </form>
-
-
-                
-            </div>
-        </section>
-    )
+import { useState } from "react";
+import { Link } from "react-router-dom";
+export default function Contact() {
+    const [sent,setSent]=useState(false);
+    const [error,setError]=useState("");
+    function submit(e) {
+        e.preventDefault();
+        try {
+            const form=new FormData(e.currentTarget);
+            const subject=String(form.get("subject")||"").trim();
+            const message=String(form.get("message")||"").trim();
+            if(!subject||!message){setError("Enter a subject and message.");return;}
+            sessionStorage.setItem("medibook.contact.preview",JSON.stringify({subject,message,createdAt:Date.now()}));
+            e.currentTarget.reset();setSent(true);setError("");
+        } catch {setError("Unable to save the request in this browser.");}
+    }
+    return <main className="mb-page">
+        <div className="mb-page-head"><span className="mb-eyebrow">SUPPORT</span><h1>How can we help?</h1><p>Find assistance with the MediBook patient portal.</p></div>
+        <div className="mb-columns">
+            <form className="mb-panel mb-stack" onSubmit={submit}><h2>Send us a message</h2><label className="mb-field">Subject<input name="subject" required maxLength={100} placeholder="Appointment question"/></label><label className="mb-field">Message<textarea name="message" rows="5" required maxLength={1000} placeholder="Tell us about your experience using the demo"/></label><p className="mb-note">Use fictional details only. Messages are saved in this tab for demonstration and are not sent to a support team.</p>{sent&&<p className="mb-success" role="status">Your demo request has been saved in this tab. No message was sent.</p>}{error&&<p className="mb-error" role="alert">{error}</p>}<button className="mb-btn">Save request</button></form>
+            <aside className="mb-panel mb-stack"><h2>Quick help</h2>{[["How do I book?","Choose a doctor and sign in to select a date and time."],["Can I reschedule?","Open My Appointments and select Reschedule."],["Where is my data?","Demo accounts and appointments are stored in your current browser."]].map(([q,a])=><div key={q}><h3>{q}</h3><p>{a}</p></div>)}<Link className="mb-btn mb-outline" to="/doctors">Explore doctors</Link></aside>
+        </div>
+    </main>;
 }
-export default Contact
