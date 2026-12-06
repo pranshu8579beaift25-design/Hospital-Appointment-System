@@ -17,6 +17,7 @@ const DepartmentPage=lazy(()=>import("./Pages/DepartmentPage"));
 const About=lazy(()=>import("./Pages/About"));
 const Contact=lazy(()=>import("./Pages/Contact"));
 const Dashboard=lazy(()=>import("./Pages/Dashboard"));
+const Account=lazy(()=>import("./Pages/Account"));
 const PageNotFound=lazy(()=>import("./Pages/pagenotfound"));
 
 export default function App() {
@@ -31,6 +32,8 @@ export default function App() {
                 <Route path="/signup" element={<Signup/>}/>
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
                 <Route path="/doctors" element={<Doctors/>}/>
+                <Route path="/account" element={<ProtectedRoute><Account/></ProtectedRoute>}/>
+                <Route path="/departments" element={<DepartmentPage/>}/>
                 <Route path="/departments/:department" element={<DepartmentPage/>}/>
                 <Route path="/about" element={<About/>}/>
                 <Route path="/contact" element={<Contact/>}/>
