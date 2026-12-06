@@ -3,8 +3,8 @@
     max-width: 1320px;
     margin: 36px auto 34px;
     padding: clamp(18px, 2.4vw, 32px);
-    background: #F0F2F5;
-    border: 1px solid #E1E5EA;
+    background: #F6F7F9;
+    border: 1px solid #E8EBEF;
     border-radius: 18px;
 }
 .home-doctors-section .doctors-heading {
