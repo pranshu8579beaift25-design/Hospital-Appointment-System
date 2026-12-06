@@ -597,8 +597,7 @@
     "consultationFee": 1400,
     "hospitalPhone": "",
     "bio": "Preventive cardiology, blood pressure management and heart health consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 0,
+    "image": "/doctor-portraits/doctor-25.webp",
     "address": "Indiranagar, Bengaluru",
     "availableDays": [
       "Monday",
@@ -624,8 +623,7 @@
     "consultationFee": 1300,
     "hospitalPhone": "",
     "bio": "Provides consultations for neurological symptoms and follow-up care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 1,
+    "image": "/doctor-portraits/doctor-26.webp",
     "address": "Jayanagar, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -651,8 +649,7 @@
     "consultationFee": 950,
     "hospitalPhone": "",
     "bio": "Consultations for bone, joint and musculoskeletal concerns.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 2,
+    "image": "/doctor-portraits/doctor-27.webp",
     "address": "Whitefield, Bengaluru",
     "availableDays": [
       "Monday",
@@ -678,8 +675,7 @@
     "consultationFee": 1000,
     "hospitalPhone": "",
     "bio": "Provides preventive women's health consultations and follow-up.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 3,
+    "image": "/doctor-portraits/doctor-28.webp",
     "address": "Koramangala, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -704,8 +700,7 @@
     "consultationFee": 900,
     "hospitalPhone": "",
     "bio": "Focuses on child wellness, development and routine pediatric consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 4,
+    "image": "/doctor-portraits/doctor-29.webp",
     "address": "Hebbal, Bengaluru",
     "availableDays": [
       "Wednesday",
@@ -730,8 +725,7 @@
     "consultationFee": 650,
     "hospitalPhone": "",
     "bio": "Focuses on routine health concerns and ongoing wellness consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 5,
+    "image": "/doctor-portraits/doctor-30.webp",
     "address": "Malleshwaram, Bengaluru",
     "availableDays": [
       "Monday",
@@ -757,8 +751,7 @@
     "consultationFee": 850,
     "hospitalPhone": "",
     "bio": "Focuses on mental wellbeing and psychiatric consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 6,
+    "image": "/doctor-portraits/doctor-31.webp",
     "address": "HSR Layout, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -784,8 +777,7 @@
     "consultationFee": 1250,
     "hospitalPhone": "",
     "bio": "Focuses on cardiovascular risk assessment and long-term heart care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 7,
+    "image": "/doctor-portraits/doctor-32.webp",
     "address": "Indiranagar, Bengaluru",
     "availableDays": [
       "Monday",
@@ -811,8 +803,7 @@
     "consultationFee": 1600,
     "hospitalPhone": "",
     "bio": "Focuses on headache, neurological assessment and ongoing care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 8,
+    "image": "/doctor-portraits/doctor-33.webp",
     "address": "Jayanagar, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -837,8 +828,7 @@
     "consultationFee": 1100,
     "hospitalPhone": "",
     "bio": "Focuses on mobility, joint health and orthopedic follow-up.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 9,
+    "image": "/doctor-portraits/doctor-34.webp",
     "address": "Whitefield, Bengaluru",
     "availableDays": [
       "Wednesday",
@@ -863,8 +853,7 @@
     "consultationFee": 1000,
     "hospitalPhone": "",
     "bio": "Focuses on routine gynecological care and reproductive health consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 10,
+    "image": "/doctor-portraits/doctor-35.webp",
     "address": "Koramangala, Bengaluru",
     "availableDays": [
       "Monday",
@@ -890,8 +879,7 @@
     "consultationFee": 850,
     "hospitalPhone": "",
     "bio": "Provides consultations for childhood health and preventive care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 11,
+    "image": "/doctor-portraits/doctor-36.webp",
     "address": "Hebbal, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -917,8 +905,7 @@
     "consultationFee": 700,
     "hospitalPhone": "",
     "bio": "Provides general health assessments and preventive care consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 12,
+    "image": "/doctor-portraits/doctor-37.webp",
     "address": "Malleshwaram, Bengaluru",
     "availableDays": [
       "Monday",
@@ -944,8 +931,7 @@
     "consultationFee": 1000,
     "hospitalPhone": "",
     "bio": "Provides consultations for mental health concerns and follow-up care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 13,
+    "image": "/doctor-portraits/doctor-38.webp",
     "address": "HSR Layout, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -970,8 +956,7 @@
     "consultationFee": 1100,
     "hospitalPhone": "",
     "bio": "Preventive cardiology, blood pressure management and heart health consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 14,
+    "image": "/doctor-portraits/doctor-39.webp",
     "address": "Indiranagar, Bengaluru",
     "availableDays": [
       "Wednesday",
@@ -996,8 +981,7 @@
     "consultationFee": 1200,
     "hospitalPhone": "",
     "bio": "Provides consultations for neurological symptoms and follow-up care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 15,
+    "image": "/doctor-portraits/doctor-40.webp",
     "address": "Jayanagar, Bengaluru",
     "availableDays": [
       "Monday",
@@ -1023,8 +1007,7 @@
     "consultationFee": 1500,
     "hospitalPhone": "",
     "bio": "Consultations for bone, joint and musculoskeletal concerns.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 16,
+    "image": "/doctor-portraits/doctor-41.webp",
     "address": "Whitefield, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -1050,8 +1033,7 @@
     "consultationFee": 900,
     "hospitalPhone": "",
     "bio": "Provides preventive women's health consultations and follow-up.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 17,
+    "image": "/doctor-portraits/doctor-42.webp",
     "address": "Koramangala, Bengaluru",
     "availableDays": [
       "Monday",
@@ -1077,8 +1059,7 @@
     "consultationFee": 800,
     "hospitalPhone": "",
     "bio": "Focuses on child wellness, development and routine pediatric consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 18,
+    "image": "/doctor-portraits/doctor-43.webp",
     "address": "Hebbal, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -1103,8 +1084,7 @@
     "consultationFee": 750,
     "hospitalPhone": "",
     "bio": "Focuses on routine health concerns and ongoing wellness consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 19,
+    "image": "/doctor-portraits/doctor-44.webp",
     "address": "Malleshwaram, Bengaluru",
     "availableDays": [
       "Wednesday",
@@ -1129,8 +1109,7 @@
     "consultationFee": 1100,
     "hospitalPhone": "",
     "bio": "Focuses on mental wellbeing and psychiatric consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 20,
+    "image": "/doctor-portraits/doctor-45.webp",
     "address": "HSR Layout, Bengaluru",
     "availableDays": [
       "Monday",
@@ -1156,8 +1135,7 @@
     "consultationFee": 1350,
     "hospitalPhone": "",
     "bio": "Focuses on cardiovascular risk assessment and long-term heart care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 21,
+    "image": "/doctor-portraits/doctor-46.webp",
     "address": "Indiranagar, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -1183,8 +1161,7 @@
     "consultationFee": 1250,
     "hospitalPhone": "",
     "bio": "Focuses on routine gynecological care and reproductive health consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 22,
+    "image": "/doctor-portraits/doctor-47.webp",
     "address": "Jayanagar, Bengaluru",
     "availableDays": [
       "Monday",
@@ -1210,8 +1187,7 @@
     "consultationFee": 750,
     "hospitalPhone": "",
     "bio": "Provides consultations for childhood health and preventive care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 23,
+    "image": "/doctor-portraits/doctor-48.webp",
     "address": "Whitefield, Bengaluru",
     "availableDays": [
       "Tuesday",
@@ -1236,8 +1212,7 @@
     "consultationFee": 700,
     "hospitalPhone": "",
     "bio": "Provides general health assessments and preventive care consultations.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 24,
+    "image": "/doctor-portraits/doctor-49.webp",
     "address": "Koramangala, Bengaluru",
     "availableDays": [
       "Wednesday",
@@ -1262,8 +1237,7 @@
     "consultationFee": 1050,
     "hospitalPhone": "",
     "bio": "Provides consultations for mental health concerns and follow-up care.",
-    "image": "/doctor-portraits.webp",
-    "portraitIndex": 25,
+    "image": "/doctor-portraits/doctor-50.webp",
     "address": "Hebbal, Bengaluru",
     "availableDays": [
       "Monday",
