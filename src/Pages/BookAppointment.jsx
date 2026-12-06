@@ -1,202 +1,48 @@
-import "./BookAppointment.css";
-import Data from "../data/doctors.json"
-import { useState  , useEffect} from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { availableDates, formatDate, listAppointments, saveAppointment } from "../services/patientStore";
+import Data from "../data/doctors.json";
+import DoctorImage from "../components/DoctorImage";
 
-function BookAppointment(){
-
-    const {id} = useParams();
-    
+function BookingForm({ doctor, record, editing }) {
+    const { user } = useAuth();
     const navigate = useNavigate();
-
-    
-    const [appointmentDay, setAppointmentDay] = useState("");
-    const [appointmentSlot, setAppointmentSlot] = useState("");
-    const [showConfirmation, setShowConfirmation] = useState(false)
-    const [booked, setBooked] = useState(false);
-    
-    const doctor = Data.find((doc) =>Number(id) === doc.id);
-
-    if (!doctor) {
-        return <h2>Sorry! Appointment Failed. Doctor Not Found</h2>;
+    const [date,setDate] = useState(record?.date || "");
+    const [slot,setSlot] = useState(record?.slot || "");
+    const [review,setReview] = useState(false);
+    const [error,setError] = useState("");
+    const dates = availableDates(doctor);
+    function confirm() {
+        try { saveAppointment(user.id,doctor,date,slot,record?.id || null); navigate("/dashboard"); }
+        catch(e) {setError(e.message);setReview(false);}
     }
-
-    return(
-
-        <div className="appointment-section">
-            <h1 className="met-form">APPOINTMENT FORM</h1>
-            <div className="doc-info">
-                <div className="appointment-image">
-                    <img src={doctor.image} alt={doctor.name} className="appointment-doctor-image"/>
-                </div>
-
-                <div className="appointment-doctor-info">
-                    <h1>{doctor.name}</h1>
-                    <h3>{doctor.specialization}</h3>
-                    <p className="doctor-hospital">{doctor.hospital} 📍 {doctor.location}</p>
-                    <p className="doctor-rating"><strong>Rating : </strong>⭐️{doctor.rating}</p>
-                </div>
-
-            </div>
-
-
-            <form
-                className="appointment-form"
-                onSubmit={(e) => {
-                    e.preventDefault();
-
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth"
-                    });
-
-                    setShowConfirmation(true);
-                }}
->
-                <div className="form-group">
-                    <label>Patient Name</label>
-                    <input type="text" placeholder="Enter your Name" required />
-                </div>
-
-                <div className="form-group">
-                    <label>Age</label>
-                    <input type="text" placeholder="Enter your Age" required/>
-                </div>
-
-                <div className="form-group">
-                    <label>Phone Number</label>
-                    <input type="tel" placeholder="Enter phone number" required/>
-                </div>
-
-                <div className="form-group">
-                    <label>Email Id</label>
-                    <input type="email" placeholder="Enter your Email" required/>
-                </div>
-
-
-                <div className="form-group">
-                    <label>Appointment Day</label>
-                    <select required value={appointmentDay} onChange={e=> setAppointmentDay(e.target.value)}>
-                        <option>Select Day</option>
-                        {doctor.availableDays.map((day,index) => (
-                            <option key={index} value={day}>{day}</option>
-                        ))}
-                    </select>
-                </div>
-
-                <div className="form-group">
-                    <label>Appointment Slot</label>
-                    <select required value={appointmentSlot} onChange={e => setAppointmentSlot(e.target.value)}>
-                        <option>Select Time</option>
-                        {doctor.timeSlots.map((val,index) => (
-                            <option key={index} value={val}>{val}</option>
-                        ))}
-                    </select>
-                </div>
-
-                
-
-                <div className="form-group">
-                    <label>Gender</label>
-                    <select>
-                        <option>Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-
-                <div className="form-group">
-                    <label>Reason for Visit</label>
-                    <textarea rows="4" placeholder="Describe your problem"></textarea>
-                </div>
-
-                <div className="appointment-instructions">
-
-                    <h3>📌 Appointment Instructions</h3>
-                        <ul>
-                            <li>Consultation fee will be paid at the hospital billing counter.</li>
-                            <li>Please arrive at least <strong>15 minutes before</strong> your appointment.</li>
-                            <li>Carry a valid <strong>ID proof</strong> for verification.</li>
-                            <li>Collect your appointment slip from the hospital reception before meeting the doctor.</li>
-                        </ul>
-                </div>
-
-                <div className="out-button">
-                    <button className="appointment-btn">Book Appointment</button>
-                </div>
-
+    if (editing && !record) return <main className="mb-page"><div className="mb-panel mb-stack"><h1>Appointment unavailable</h1><p>This appointment cannot be edited.</p><Link className="mb-btn" to="/dashboard">My appointments</Link></div></main>;
+    return <main className="mb-page">
+        <Link className="mb-back" to={editing?"/dashboard":"/doctor/"+doctor.id}>← {editing?"My appointments":"Doctor profile"}</Link>
+        <div className="mb-page-head"><h1>{editing?"Reschedule appointment":"Book an appointment"}</h1><p>Choose an available date and time for your consultation.</p></div>
+        <div className="mb-columns">
+            <form className="mb-panel mb-stack" onSubmit={e=>{e.preventDefault();setError("");setReview(true);}}>
+                <h2>Appointment details</h2>
+                <div className="mb-form-grid"><label className="mb-field">Patient name<input value={user.name} readOnly/></label><label className="mb-field">Email address<input value={user.email} readOnly/></label></div>
+                <label className="mb-field">Appointment date<select value={date} onChange={e=>{setDate(e.target.value);setSlot("");}} required><option value="">Select a date</option>{dates.map(d=><option value={d.value} key={d.value}>{d.label}</option>)}</select></label>
+                <label className="mb-field">Time slot<select value={slot} onChange={e=>setSlot(e.target.value)} required disabled={!date}><option value="">Select a time</option>{doctor.timeSlots.map(t=><option key={t}>{t}</option>)}</select></label>
+                {error&&<p className="mb-error" role="alert">{error}</p>}
+                <p className="mb-note">This is a simulated booking saved in your browser. Do not enter real medical or personal information. No payment or hospital reservation is made.</p>
+                <button className="mb-btn" disabled={!date||!slot}>Review {editing?"changes":"appointment"} →</button>
             </form>
-            {showConfirmation && (
-    <div className="confirmation-overlay">
-
-        <div className="confirmation-box">
-
-            {!booked ? (
-                <>
-                    <h2>Confirm Appointment</h2>
-
-                    <p>
-                        Are you sure you want to confirm your appointment
-                        with <strong>{doctor.name}</strong>?
-                    </p>
-
-                    <p>
-                        <strong>Day:</strong> Coming {appointmentDay}
-                    </p>
-
-                    <p>
-                        <strong>Time:</strong> {appointmentSlot}
-                    </p>
-
-                    <div className="confirmation-buttons">
-
-                        <button
-                            type="button"
-                            onClick={() => setShowConfirmation(false)}
-                        >
-                            Cancel
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setBooked(true);
-
-                                setTimeout(() => {
-                                    navigate("/");
-                                }, 2500);
-                            }}
-                        >
-                            Confirm Booking
-                        </button>
-
-                    </div>
-                </>
-            ) : (
-                <div className="conf-page">
-                    <h2>✓ Booking Confirmed</h2>
-
-                    <p>
-                        Your appointment with{" "}
-                        <strong>{doctor.name}</strong> has been confirmed.
-                    </p>
-
-                    <p>Redirecting to Home...</p>
-                </div>
-            )}
-
+            <aside className="mb-panel mb-stack"><h2>Visit summary</h2><div className="mb-profile-head"><DoctorImage doctor={doctor} className="mb-small-photo"/><div><h3>{doctor.name}</h3><p className="mb-blue">{doctor.specialization}</p><p>{doctor.hospital}</p></div></div><dl className="mb-detail-list"><div><dt>Consultation fee</dt><dd>₹{doctor.consultationFee}</dd></div><div><dt>Experience</dt><dd>{doctor.experience}</dd></div></dl><h3>Selected appointment</h3><p>{date?formatDate(date):"Choose a date"}<br/>{slot||"Choose a time slot"}</p><p className="mb-note">Available times shown are sample schedule data.</p></aside>
         </div>
-
-    </div>
-)}
-            
-        </div>
-
-    );
-
+        {review&&<div className="mb-modal-backdrop" onClick={()=>setReview(false)}><section className="mb-panel mb-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}><h2 id="review-title">Confirm {editing?"rescheduling":"appointment"}</h2><p>{doctor.name}<br/>{formatDate(date)}<br/>{slot}</p><p className="mb-note">This will save the appointment locally in your demo account.</p><div className="mb-actions"><button className="mb-btn mb-outline" autoFocus onClick={()=>setReview(false)}>Go back</button><button className="mb-btn" onClick={confirm}>Confirm</button></div></section></div>}
+    </main>;
 }
-
-export default BookAppointment;
-
-
+export default function BookAppointment() {
+    const { id }=useParams();
+    const { user }=useAuth();
+    const [params]=useSearchParams();
+    const editId=params.get("edit");
+    const doctor=Data.find(d=>d.id===Number(id));
+    if (!doctor) return <main className="mb-page"><div className="mb-panel mb-stack"><h1>Doctor not found</h1><Link className="mb-btn" to="/doctors">Explore doctors</Link></div></main>;
+    const record=editId?listAppointments(user.id).find(a=>a.id===editId&&a.doctorId===doctor.id&&a.status==="Confirmed"):null;
+    return <BookingForm key={id+":"+editId} doctor={doctor} record={record} editing={Boolean(editId)}/>;
+}
