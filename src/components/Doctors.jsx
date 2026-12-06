@@ -35,12 +35,12 @@ export default function Doctors({ limit, department, search="", directory=false 
         {directory&&<div className="mb-panel mb-filterbar">
             <label className="mb-field">Search doctors<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1);}} placeholder="Name, hospital or specialty"/></label>
             <label className="mb-field">Specialty<select value={specialty} onChange={e=>{setSpecialty(e.target.value);setPage(1);}}><option value="">All specialties</option>{specialties.map(d=><option key={d}>{d}</option>)}</select></label>
-            <label className="mb-field">Sort by<select value={sort} onChange={e=>{setSort(e.target.value);setPage(1);}}><option value="default">Recommended</option><option value="fee">Lowest fee</option><option value="rating">Highest rating</option><option value="experience">Most experience</option></select></label>
+            <label className="mb-field">Sort by<select value={sort} onChange={e=>{setSort(e.target.value);setPage(1);}}><option value="default">Default order</option><option value="fee">Lowest fee</option><option value="rating">Highest rating</option><option value="experience">Most experience</option></select></label>
             <button className="mb-btn mb-outline" onClick={()=>{setQuery("");setSpecialty("");setSort("default");setPage(1);}}>Reset</button>
         </div>}
         <section className="doctors" aria-label="Doctor directory">
             {loading?<p className="no-results" role="status">Loading doctors...</p>:error?<div className="no-results" role="alert"><p>{error}</p><button className="doctor-appoint" onClick={()=>{setError("");setLoading(true);setAttempt(v=>v+1);}}>Try again</button></div>:<>
-                {directory&&<p className="mb-directory-count">{filtered.length} {filtered.length===1?"doctor":"doctors"} found</p>}
+                {directory&&<p className="mb-directory-count">{filtered.length} {filtered.length===1?"doctor":"doctors"} found · Illustrative profiles</p>}
                 {shown.length?<div className="doctors-grid">{shown.map(d=><DoctorCard key={d.id} doctor={d}/>)}</div>:<div className="no-results"><h2>No doctors found</h2><p>Try another search or specialty.</p></div>}
                 {directory&&pages>1&&<div className="mb-pagination"><button className="mb-btn mb-outline" disabled={current<=1} onClick={()=>setPage(current-1)}>Previous</button><span>Page {current} of {pages}</span><button className="mb-btn mb-outline" disabled={current>=pages} onClick={()=>setPage(current+1)}>Next</button></div>}
             </>}
