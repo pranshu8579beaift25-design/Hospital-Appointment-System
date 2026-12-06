@@ -1,7 +1,7 @@
 .mb-header { background:#fff; border-bottom:1px solid #E5E7EB; position:relative; z-index:30; }
 .mb-nav { width:92%; max-width:1320px; margin:0 auto; display:flex; align-items:center; gap:clamp(18px,2.5vw,34px); min-height:72px; padding:12px 0; }
 .mb-brand { color:#2563EB; display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:1.5rem; letter-spacing:-.04em; white-space:nowrap; text-decoration:none; }
-.mb-brand-icon { display:grid; place-items:center; width:30px; height:30px; background:#2563EB; color:white; font-size:1.55rem; border-radius:8px; line-height:1; }
+.mb-brand-icon { display:grid; place-items:center; width:30px; height:30px; background:#DC2626; color:white; font-size:1.55rem; border-radius:8px; line-height:1; }
 .mb-nav-content { display:flex; align-items:center; justify-content:space-between; flex:1; min-width:0; gap:24px; }
 .mb-nav-links { display:flex; align-items:center; gap:clamp(13px,1.6vw,23px); }
 .mb-nav-links > a { color:#334155; font-size:.9rem; font-weight:600; white-space:nowrap; text-decoration:none; padding:10px 0; }
