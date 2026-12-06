@@ -107,3 +107,18 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .mb-department-card:hover { border-color:#93B4E8; box-shadow:0 6px 18px rgba(37,99,235,.09); }
 .mb-department-icon { width:46px; height:46px; border-radius:10px; display:grid; place-items:center; color:#2563EB; background:#EFF6FF; }
 .mb-department-link { color:#2563EB; font-size:.88rem; font-weight:600; margin-top:auto; }
+
+/* Standalone authentication screens, independent of website navigation. */
+.mb-auth-page { flex:1; min-height:100vh; min-height:100dvh; display:flex; justify-content:center; align-items:center; padding:clamp(20px,4vw,56px) 4%; background:linear-gradient(145deg,#F9FAFB,#EFF4FC); }
+.mb-auth-wrap { width:100%; max-width:960px; }
+.mb-auth-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.mb-auth-home { color:#475569; font-size:.88rem; font-weight:600; text-decoration:none; }
+.mb-auth-home:hover { color:#2563EB; }
+.mb-auth-page .mb-auth-layout { box-shadow:0 12px 40px rgba(31,41,55,.06); }
+@media(max-width:560px) {
+    .mb-auth-page { align-items:flex-start; padding:20px 4% 28px; }
+    .mb-auth-top { margin-bottom:14px; }
+    .mb-auth-page .mb-auth-intro { gap:10px; padding:20px; }
+    .mb-auth-page .mb-auth-intro h1 { font-size:1.5rem; }
+    .mb-auth-page .mb-auth-intro p { font-size:.86rem; }
+}
