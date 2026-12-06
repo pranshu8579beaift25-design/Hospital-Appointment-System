@@ -16,7 +16,7 @@ export default function DoctorProfile() {
                 </section>
                 <section className="mb-panel mb-stack"><h2>About the doctor</h2><p>{doctor.bio}</p><h3>Hospital location</h3><p>{doctor.address}</p></section>
             </div>
-            <aside className="mb-panel mb-stack"><h2>Consultation & availability</h2><div><p className="mb-note">Consultation fee</p><h2>₹{doctor.consultationFee}</h2></div><h3>Available days</h3><div className="mb-chip-list">{doctor.availableDays.map(day=><span className="mb-chip" key={day}>{day}</span>)}</div><h3>Consultation timings</h3><div className="mb-chip-list">{doctor.timeSlots.map(t=><span className="mb-chip" key={t}>{t}</span>)}</div><Link to={"/book/"+doctor.id} className="mb-btn">Book Appointment →</Link><p className="mb-note">Illustrative doctor profile and availability. Booking is a local simulation.</p></aside>
+            <aside className="mb-panel mb-stack"><h2>Consultation & availability</h2><div><p className="mb-note">Consultation fee</p><h2>₹{doctor.consultationFee}</h2></div><h3>Available days</h3><div className="mb-chip-list">{doctor.availableDays.map(day=><span className="mb-chip" key={day}>{day}</span>)}</div><h3>Consultation timings</h3><div className="mb-chip-list">{doctor.timeSlots.map(t=><span className="mb-chip" key={t}>{t}</span>)}</div><Link to={"/book/"+doctor.id} className="mb-btn">Book Appointment →</Link><p className="mb-note">Profile information is illustrative. Availability is not connected to a hospital booking system.</p></aside>
         </div>
     </main>;
 }
