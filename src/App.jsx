@@ -1,3 +1,4 @@
+import "./styles.css";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import DoctorProfile from "./Pages/DoctorProfile";

@@ -1,184 +1,60 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+/* Scoped doctor profile layout, consistent with the MediBook design system. */
+.mb-doctor-profile { max-width:1160px; padding:30px 0 44px; }
+.dp-topline { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+.dp-breadcrumb { display:flex; align-items:center; gap:9px; color:#64748B; font-size:.86rem; }
+.dp-breadcrumb a { color:#2563EB; font-weight:600; }
+.dp-breadcrumb a:hover { text-decoration:underline; }
+.dp-breadcrumb [aria-current] { color:#475569; }
+.dp-disclosure { display:inline-flex; align-items:center; gap:6px; color:#64748B; font-size:.76rem; }
+.dp-disclosure svg { width:15px; height:15px; flex-shrink:0; }
+.dp-overview { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:24px; align-items:center; padding:26px; }
+.dp-identity { display:flex; align-items:center; gap:22px; min-width:0; }
+.dp-portrait { width:132px; height:144px; object-fit:cover; object-position:center top; border-radius:12px; background:#EFF6FF; flex-shrink:0; }
+.dp-identity-text { min-width:0; }
+.dp-identity-text h1 { color:#1F2937; font-size:clamp(1.6rem,2.5vw,2.15rem); line-height:1.2; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.dp-overview .dp-specialty { color:#2563EB; font-weight:600; font-size:1rem; margin:7px 0 10px; }
+.dp-hospital { display:flex; align-items:flex-start; gap:7px; font-size:.88rem; }
+.dp-hospital svg { color:#64748B; flex-shrink:0; margin-top:3px; }
+.dp-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.dp-metrics > div { padding:16px 7px; background:#F6F7F9; border:1px solid #EEF0F3; border-radius:9px; text-align:center; display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:84px; }
+.dp-metrics dt { color:#64748B; font-size:.78rem; }
+.dp-metrics dd { margin:0; color:#1F2937; font-size:clamp(.85rem,1.4vw,1.1rem); font-weight:700; overflow-wrap:anywhere; }
+.dp-star { color:#946200; }
+.dp-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; margin-top:20px; }
+.dp-detail-panel { display:flex; flex-direction:column; gap:18px; padding:26px; }
+.dp-detail-panel > h2 { font-size:1.2rem; padding-bottom:15px; border-bottom:1px solid #E5E7EB; }
+.dp-detail-block { display:flex; flex-direction:column; gap:8px; }
+.dp-detail-block + .dp-detail-block { padding-top:15px; border-top:1px solid #F0F2F5; }
+.dp-detail-block h3 { display:flex; align-items:center; gap:8px; color:#334155; font-size:.95rem; font-weight:600; }
+.dp-detail-block h3 svg { color:#2563EB; flex-shrink:0; }
+.dp-detail-block p { font-size:.92rem; overflow-wrap:anywhere; }
+.dp-icon-block { flex-direction:row; align-items:flex-start; gap:12px; }
+.dp-icon-block > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.dp-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:9px; color:#2563EB; background:#EFF6FF; flex-shrink:0; }
+.dp-hospital-name { font-weight:600; }
+.dp-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.dp-chips span,.dp-times span { display:flex; justify-content:center; align-items:center; padding:9px 12px; border:1px solid #E2E8F0; border-radius:7px; background:#F8FAFC; color:#334155; font-size:.83rem; line-height:1.4; text-align:center; }
+.dp-chips span { color:#1D4ED8; background:#EFF6FF; border-color:#DBEAFE; }
+.dp-times { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.dp-booking-action { margin-top:auto; padding-top:4px; }
+.dp-booking-action .mb-btn { width:100%; min-height:46px; gap:9px; }
+@media(max-width:950px) {
+    .dp-overview { grid-template-columns:1fr; gap:18px; }
+    .dp-metrics > div { min-height:72px; }
 }
-
-:root{
-    --primary-color : #2563eb;
-    --secondary-color : #1F2937;
-    --background-color: #F9FAFB;
-    --surface-color: #FFFFFF;
-    --border-color: #E5E7EB;
-    --primary-hover: #184FE4;
+@media(max-width:720px) {
+    .dp-content-grid { grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .dp-overview,.dp-detail-panel { padding:20px; }
+    .dp-identity { gap:16px; }
+    .dp-portrait { width:100px; height:112px; }
 }
-
-.doctor-profile-container{
-    width: 90%;
-    max-width: 1200px;
-    margin: 40px auto;
-}
-
-.profile{
-    margin-top: 25px;
-    display: flex;
-    gap: 50px;
-    align-items:  center;
-    background : white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,.08);
-}
-
-.profile-image-section{
-    flex: 1;
-    text-align: center;
-}
-
-.profile-image{
-    width: 220px;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 50%;
-    border-radius: 5px solid black;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
-    transition: all 1s ease;
-} 
-
-.profile-image:hover{
-    transform: scale(1.1);
-}
-
-.profile-info{
-    display: flex;
-    flex: 2;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.profile-info h1{
-    font-size: 38px;
-    color: var(--secondary-color  );
-}
-
-.profile-info h3{
-    font-size: 22px;
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
-.hospital{
-    color: #555;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.availability, .time-slots{
-    width: fit-content;
-    background-color: #d1fae5;
-    color: #15803d;
-    padding: 8px 18px;
-    border-radius: 20px;
-    text-align: center;
-    font-weight: bold;
-}
-
-.about-section{
-    margin-top: 35px;
-    background-color: var(--surface-color);
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgb(0, 0, 0,.08);
-}
-
-.about-section h2{
-    font-size: 28px;
-    color: var(--secondary-color);
-    margin-bottom: 15px;
-}
-
-.about-section p{
-    font-size: 17px;
-    color: #555;
-    line-height: 1.8;
-    font-weight: 600;
-}
-
-.info-section{
-    margin-top: 35px;
-}
-
-.info-section h2{
-    font-size: 28px;
-    color: var(--secondary-color);
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:20px;
-}
-
-.info-card{
-    background: var(--surface-color);
-    max-width: 600px;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
-}
-
-.info-card h4{
-    color: var(--primary-color);
-    margin-bottom: 10px;
-    font-size: 18px
-}
-
-.info-card p{
-    color: #555;
-}
-
-.button-section{
-    margin:40px 0;
-    display:flex;
-    justify-content:center;
-}
-
-.book-btn{
-    font-size: 18px;
-    background-color: var(--primary-color);
-    color: var(--surface-color);
-    padding: 15px 40px;
-    cursor: pointer;
-    border-radius: 12px;
-    border: none;
-    transition: .3s;
-    font-weight: bold;
-}
-
-.book-btn:hover{
-    background-color: var(--primary-hover);
-    transform: translateY(-2px);
-}
-
-@media(max-width:768px){
-    .profile{
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .profile-info{
-        align-items: center ;
-    }
-
-    .info-grid{
-        grid-template-columns: 1fr;
-    }
-
-    .profile-image{
-        width: 180px;
-        height: 180px;
-    }
+@media(max-width:420px) {
+    .mb-doctor-profile { padding-top:20px; }
+    .dp-overview,.dp-detail-panel { padding:16px; }
+    .dp-identity { gap:12px; }
+    .dp-portrait { width:84px; height:96px; }
+    .dp-identity-text h1 { font-size:1.35rem; }
+    .dp-metrics { gap:5px; }
+    .dp-metrics > div { padding:10px 4px; }
+    .dp-times { grid-template-columns:1fr; }
 }
