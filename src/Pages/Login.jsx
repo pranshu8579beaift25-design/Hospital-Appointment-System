@@ -8,7 +8,7 @@ export default function Login({ signup = false }) {
     const location = useLocation();
     const navigate = useNavigate();
     const from = location.state?.from;
-    const destination = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") ? from : "/account";
+    const destination = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") ? from : "/dashboard";
     const continuingBooking = /^\/book\/\d+(?:\?|$)/.test(destination);
     const [form,setForm] = useState({name:"",email:"",password:"",confirm:"",remember:false});
     const [visible,setVisible] = useState(false);

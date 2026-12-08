@@ -59,7 +59,7 @@ export default function Navbar() {
                 {accountOpen && <div className="mb-account-popover" id="account-panel">
                     <div className="mb-account-panel-head"><strong>{user ? user.name : "Welcome to MediBook"}</strong><span>{user ? user.email : "Manage your account and visits"}</span></div>
                     <div className="mb-account-items">
-                        {user ? <><Link to="/account" onClick={closeMenus}><AccountIcon/>My account</Link><div className="mb-account-divider"/><button className="mb-account-signout" onClick={()=>{logout();closeMenus();navigate("/",{replace:true});}}><AccountIcon type="logout"/>Sign out</button></> : <><Link to="/login" onClick={closeMenus}><AccountIcon type="login"/>Sign in</Link><Link to="/signup" onClick={closeMenus}><AccountIcon type="add"/>Create account</Link></>}
+                        {user ? <><Link to="/account" onClick={closeMenus}><AccountIcon/>My account</Link><Link to="/dashboard" onClick={closeMenus}><AccountIcon type="calendar"/>My appointments</Link><div className="mb-account-divider"/><button className="mb-account-signout" onClick={()=>{logout();closeMenus();navigate("/",{replace:true});}}><AccountIcon type="logout"/>Sign out</button></> : <><Link to="/login" onClick={closeMenus}><AccountIcon type="login"/>Sign in</Link><Link to="/signup" onClick={closeMenus}><AccountIcon type="add"/>Create account</Link><div className="mb-account-divider"/><Link to="/dashboard" onClick={closeMenus}><AccountIcon type="calendar"/>My appointments</Link></>}
                     </div>
                 </div>}
             </div>
