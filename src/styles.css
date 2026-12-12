@@ -67,7 +67,8 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .mb-appointment-row p { font-size:.88rem; }
 .mb-row-actions { align-items:flex-end; gap:8px; }
 .mb-status { display:inline-block; padding:5px 10px; border-radius:6px; background:#EFF6FF; color:#1D4ED8; font-size:.78rem; font-weight:600; }
-.mb-status.cancelled { background:#F3F4F6; color:#64748B; }
+.mb-status.cancelled { background:#FEF2F2; color:#991B1B; }
+.mb-panel .mb-cancelled-notice { color:#991B1B; background:#FEF2F2; border-radius:8px; padding:11px 13px; font-size:.88rem; }
 .mb-modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.45); display:grid; place-items:center; padding:18px; z-index:10000; }
 .mb-modal { width:100%; max-width:430px; display:flex; flex-direction:column; gap:16px; }
 .mb-back { display:inline-block; color:#2563EB; font-size:.9rem; font-weight:600; margin-bottom:18px; }

@@ -97,6 +97,6 @@ export function changeAppointment(userId, id, action) {
     const record = rows.find(a => a.id === id && a.userId === userId);
     if (!record) throw new Error("Appointment not found.");
     if (action === "cancel" && record.status === "Confirmed" && !isPastAppointment(record.date)) write(localStorage, keys.appointments, rows.map(a => a.id === id ? { ...a, status:"Cancelled" } : a));
-    else if (action === "delete" && record.status === "Cancelled") write(localStorage, keys.appointments, rows.filter(a => a.id !== id));
+    else if (action === "archive" && record.status === "Cancelled") write(localStorage, keys.appointments, rows.map(a => a.id === id ? { ...a, hiddenFromAll:true } : a));
     else throw new Error("This action is not available.");
 }
