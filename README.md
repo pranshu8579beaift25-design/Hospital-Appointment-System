@@ -38,6 +38,8 @@ https://hospital-appointment-system-o8bl.netlify.app
 ## Testing
 Manual testing was performed on all major features, including authentication, appointment management, navigation and mobile responsiveness.
 
+Run `npm test` to execute automated Node.js tests for doctor data, account validation, booking, rescheduling, cancellation, and preservation of cancelled appointment history. GitHub Actions runs these tests and the production build.
+
 ## Project Scope
 This is a frontend project developed for the Front End Engineering-II course. Doctor data is loaded from JSON, and appointments are stored locally in the browser. No real hospital reservations are made.
 
