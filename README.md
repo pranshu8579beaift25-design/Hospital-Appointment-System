@@ -1,16 +1,48 @@
-# React + Vite
+# MediBook - Hospital Appointment System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About the Project
+MediBook is a responsive web application that allows users to find doctors, book appointments and manage their appointments online using browser storage.
 
-Currently, two official plugins are available:
+## Live Website
+https://hospital-appointment-system-o8bl.netlify.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Responsive homepage
+- 50 illustrative doctor profiles
+- Doctor search, filtering and sorting
+- Login and signup
+- Appointment booking
+- Appointment cancellation and rescheduling
+- Patient dashboard
+- Form validation
+- Protected routes
 
-## React Compiler
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- React.js
+- React Router
+- Context API
+- Fetch API
+- LocalStorage and SessionStorage
+- Git and GitHub
+- Netlify
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How to Run the Project
+1. Clone the repository.
+2. Open the project in VS Code.
+3. Run `npm install`.
+4. Run `npm run dev`.
 
-## Expanding the ESLint configuration
+## Testing
+Manual testing was performed on all major features, including authentication, appointment management, navigation and mobile responsiveness.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Scope
+This is a frontend project developed for the Front End Engineering-II course. Doctor data is loaded from JSON, and appointments are stored locally in the browser. No real hospital reservations are made.
+
+## Future Scope
+- Database integration
+- Real-time doctor availability
+- Hospital API integration
+- Appointment notifications
