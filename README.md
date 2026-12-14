@@ -1,16 +1,63 @@
-# React + Vite
+# MediBook - Hospital Appointment System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About the Project
 
-Currently, two official plugins are available:
+MediBook is a frontend web application developed using React.js. The main objective of this project is to simplify the process of finding doctors and selecting hospital appointments through a user-friendly interface.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive homepage
+- Doctor directory
+- Doctor search and department filtering
+- Detailed doctor profiles
+- Appointment booking form
+- Appointment confirmation interface
+- Login page interface
+- About and Contact pages
+- Dynamic routing
+- Custom 404 page
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- React.js
+- React Hooks
+- React Router
+- JSON
+- Vite
+- Git and GitHub
+- Netlify
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## React Concepts Used
+
+- Functional components
+- Props and state
+- useState and useEffect
+- Conditional rendering
+- List rendering
+- Dynamic routing
+- Event handling
+- Form handling
+- Reusable components
+
+## How to Run Locally
+
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Run `npm install`.
+4. Run `npm run dev`.
+5. Open the local URL displayed in the terminal.
+
+## Project Scope
+
+This version focuses on frontend development. Doctor information is retrieved from a local JSON file. The appointment confirmation and login interfaces demonstrate frontend functionality without actual authentication or persistent appointment storage.
+
+## Future Scope
+
+- User registration and authentication
+- Backend and database integration
+- Patient dashboard
+- Real-time appointment availability
+- Appointment cancellation and rescheduling
