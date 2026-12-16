@@ -1,6 +1,6 @@
 import "./BookAppointment.css";
-import Data from "../data/doctors.json"
-import { useState  , useEffect} from "react";
+import useDoctors from "../hooks/useDoctors";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 function BookAppointment(){
@@ -15,7 +15,11 @@ function BookAppointment(){
     const [showConfirmation, setShowConfirmation] = useState(false)
     const [booked, setBooked] = useState(false);
     
+    const { Data, loading, error } = useDoctors();
     const doctor = Data.find((doc) =>Number(id) === doc.id);
+
+    if (loading) return <p role="status">Loading doctor...</p>;
+    if (error) return <p role="alert">{error}</p>;
 
     if (!doctor) {
         return <h2>Sorry! Appointment Failed. Doctor Not Found</h2>;
@@ -25,6 +29,7 @@ function BookAppointment(){
 
         <div className="appointment-section">
             <h1 className="met-form">APPOINTMENT FORM</h1>
+            <p>Demo only. Use sample details; no real appointments are booked.</p>
             <div className="doc-info">
                 <div className="appointment-image">
                     <img src={doctor.image} alt={doctor.name} className="appointment-doctor-image"/>
@@ -77,7 +82,7 @@ function BookAppointment(){
                 <div className="form-group">
                     <label>Appointment Day</label>
                     <select required value={appointmentDay} onChange={e=> setAppointmentDay(e.target.value)}>
-                        <option>Select Day</option>
+                        <option value="" disabled>Select Day</option>
                         {doctor.availableDays.map((day,index) => (
                             <option key={index} value={day}>{day}</option>
                         ))}
@@ -87,7 +92,7 @@ function BookAppointment(){
                 <div className="form-group">
                     <label>Appointment Slot</label>
                     <select required value={appointmentSlot} onChange={e => setAppointmentSlot(e.target.value)}>
-                        <option>Select Time</option>
+                        <option value="" disabled>Select Time</option>
                         {doctor.timeSlots.map((val,index) => (
                             <option key={index} value={val}>{val}</option>
                         ))}
@@ -178,8 +183,8 @@ function BookAppointment(){
                     <h2>✓ Booking Confirmed</h2>
 
                     <p>
-                        Your appointment with{" "}
-                        <strong>{doctor.name}</strong> has been confirmed.
+                        Your sample appointment with{" "}
+                        <strong>{doctor.name}</strong> has been confirmed in this demo.
                     </p>
 
                     <p>Redirecting to Home...</p>

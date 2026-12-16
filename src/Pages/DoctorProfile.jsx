@@ -1,19 +1,23 @@
 import "./DoctorProfile.css";
 import { useParams, Link } from "react-router-dom";
-import Data from "../data/doctors.json";
+import useDoctors from "../hooks/useDoctors";
 import { useEffect } from "react";
 
 function DoctorProfile() {
 
     const { id } = useParams();
 
+    const { Data, loading, error } = useDoctors();
     const doctor = Data.find((doc) => doc.id === Number(id));
 
     useEffect(() => {
     window.scrollTo({
         top : 0,
         behavior : "smooth"}
-    )})
+    )}, [id])
+
+    if (loading) return <p role="status">Loading doctor...</p>;
+    if (error) return <p role="alert">{error}</p>;
 
     if (!doctor) {
         return <h2>Doctor Not Found</h2>;

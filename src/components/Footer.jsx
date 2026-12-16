@@ -6,7 +6,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <h2>MediBook</h2>
-        <p>Book appointments with trusted doctors quickly and easily.</p>
+        <p>Academic demo: illustrative doctor listings and sample appointments only.</p>
       </div>
 
       <div className="outer">
