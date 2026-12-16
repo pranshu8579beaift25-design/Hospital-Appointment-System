@@ -1,9 +1,8 @@
 import "./BookAppointment.css";
-import useDoctors from "../hooks/useDoctors";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
-function BookAppointment(){
+function BookAppointment({ doctorState }){
 
     const {id} = useParams();
     
@@ -15,11 +14,11 @@ function BookAppointment(){
     const [showConfirmation, setShowConfirmation] = useState(false)
     const [booked, setBooked] = useState(false);
     
-    const { Data, loading, error } = useDoctors();
+    const { Data, loading, error } = doctorState;
     const doctor = Data.find((doc) =>Number(id) === doc.id);
 
-    if (loading) return <p role="status">Loading doctor...</p>;
-    if (error) return <p role="alert">{error}</p>;
+    if (loading) return <p className="doctor-api-status" role="status">Loading doctor...</p>;
+    if (error) return <p className="doctor-api-status" role="alert">{error}</p>;
 
     if (!doctor) {
         return <h2>Sorry! Appointment Failed. Doctor Not Found</h2>;

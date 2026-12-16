@@ -12,19 +12,22 @@ import Contact from "./Pages/Contact"
 import ScrollToTop from "./components/scrollToTop";
 import PagenotFound from "./Pages/pagenotfound"
 
+import useDoctors from "./hooks/useDoctors";
+
 function App() {
+  const doctorState = useDoctors();
   return (
     <div>
       <ScrollToTop/>
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/doctor/:id" element={<DoctorProfile />} />
-        <Route path="/book/:id" element={<BookAppointment/>}/>
+        <Route path="/" element={<Home doctorState={doctorState} />} />
+        <Route path="/doctor/:id" element={<DoctorProfile doctorState={doctorState} />} />
+        <Route path="/book/:id" element={<BookAppointment doctorState={doctorState} />}/>
         <Route path="/login" element={<Login/>}/>
-        <Route path="/doctors" element={<Doctors/>}/>
-        <Route path="/departments/:department" element={<DepartmentPage/>}/>
+        <Route path="/doctors" element={<Doctors doctorState={doctorState} />}/>
+        <Route path="/departments/:department" element={<DepartmentPage doctorState={doctorState} />}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<Contact/>}></Route>
         <Route path="*" element={<PagenotFound/>}></Route>

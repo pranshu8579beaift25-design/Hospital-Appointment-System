@@ -1,13 +1,12 @@
 import "./DoctorProfile.css";
 import { useParams, Link } from "react-router-dom";
-import useDoctors from "../hooks/useDoctors";
 import { useEffect } from "react";
 
-function DoctorProfile() {
+function DoctorProfile({ doctorState }) {
 
     const { id } = useParams();
 
-    const { Data, loading, error } = useDoctors();
+    const { Data, loading, error } = doctorState;
     const doctor = Data.find((doc) => doc.id === Number(id));
 
     useEffect(() => {
@@ -16,8 +15,8 @@ function DoctorProfile() {
         behavior : "smooth"}
     )}, [id])
 
-    if (loading) return <p role="status">Loading doctor...</p>;
-    if (error) return <p role="alert">{error}</p>;
+    if (loading) return <p className="doctor-api-status" role="status">Loading doctor...</p>;
+    if (error) return <p className="doctor-api-status" role="alert">{error}</p>;
 
     if (!doctor) {
         return <h2>Doctor Not Found</h2>;

@@ -2,7 +2,7 @@ import Hero from "../components/Hero";
 import Doctors from "../components/Doctors";
 import "./Home.css";
 
-function Home() {
+function Home({ doctorState }) {
   return (
     <>
       <Hero />
@@ -17,7 +17,7 @@ function Home() {
           </p>
         </div>
 
-        <Doctors limit={8} />
+        <Doctors doctorState={doctorState} limit={8} />
 
       </div>
     </>
