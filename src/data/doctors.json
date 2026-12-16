@@ -183,7 +183,7 @@
     "consultationFee": 1300,
     "hospitalPhone": "+91-20-4433-7788",
     "bio": "Specialist in women's health and maternity care.",
-    "image": "../doc8.png",
+    "image": "/doc8.png",
     "address": "Bannerghatta Road, Bengaluru - 560076",
     "availableDays": [
       "Monday",
