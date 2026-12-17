@@ -4,7 +4,7 @@
 
 **[Open MediBook — Live Website](https://hospital-appointment-system-7j0w.netlify.app/)**
 
-Hosted on Netlify with the read-only Supabase doctor directory. This demo uses the Supabase integration now merged into `original-project`.
+The linked Netlify deployment uses the Supabase integration. Deploy this `original-project` branch to the same site to showcase the new local account flow as well.
 
 ## About the Project
 
@@ -18,7 +18,7 @@ MediBook is a frontend web application developed using React.js. The main object
 - Detailed doctor profiles
 - Appointment booking form
 - Appointment confirmation interface
-- Login page interface
+- LocalStorage demo registration, login, logout and booking route guard
 - About and Contact pages
 - Dynamic routing
 - Custom 404 page
@@ -60,11 +60,11 @@ MediBook is a frontend web application developed using React.js. The main object
 
 ## Project Scope
 
-This version focuses on frontend development. Doctor information is retrieved using a GET request to the Supabase REST API. The doctor records are illustrative sample data, not verified clinicians or real availability. The appointment confirmation and login interfaces demonstrate frontend functionality without actual authentication or persistent appointment storage.
+This version focuses on frontend development. Doctor information is retrieved using a GET request to the Supabase REST API. The doctor records are illustrative sample data, not verified clinicians or real availability. The appointment confirmation and demo account pages demonstrate frontend functionality without real authentication or persistent appointment storage.
 
 ## Future Scope
 
-- User registration and authentication
+- Real backend-backed user registration and authentication
 - Persistent backend for authentication and appointments
 - Patient dashboard
 - Real-time appointment availability
@@ -75,10 +75,16 @@ This version focuses on frontend development. Doctor information is retrieved us
 1. Create a Supabase project on the free plan and enable the Data API.
 2. Run [supabase/setup.sql](supabase/setup.sql) in the SQL Editor to create and seed the read-only directory. It should return 24 records.
 3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in your local `.env` (see `.env.example`).
-4. For a separate Netlify test deployment, configure those same build environment variables, build command `npm run build`, and publish directory `dist`. Do not change the existing production branch settings for this experiment.
+4. For Netlify deployment, select the intended branch and configure those same build environment variables, build command `npm run build`, and publish directory `dist`.
 
 The publishable key is intended for use in the browser. Never use the database password, secret key or service-role key in React. Row-level security permits public SELECT only; the browser cannot modify doctor records.
 
-The reusable `useDoctors` hook uses JavaScript `fetch()`, `useEffect`, `useState`, and conditional rendering. App calls the hook once per mount and passes its state to the doctor list, profile and appointment form using props. This is lifting state up: client-side navigation reuses the fetched records in memory; refreshing the browser fetches them again. The login and appointment forms remain frontend-only demonstrations; no personal or patient information is sent to Supabase.
+The reusable `useDoctors` hook uses JavaScript `fetch()`, `useEffect`, `useState`, and conditional rendering. App calls the hook once per mount and passes its state to the doctor list, profile and appointment form using props. This is lifting state up: client-side navigation reuses the fetched records in memory; refreshing the browser fetches them again. The demo account and appointment forms remain frontend-only demonstrations; no personal or patient information is sent to Supabase.
 
-The previous local `doctors.json` files have been removed from this API branch. The SQL setup script retains the reproducible demonstration dataset; the application reads doctor records only from Supabase at runtime.
+The previous local `doctors.json` files have been removed. The SQL setup script retains the reproducible demonstration dataset; the application reads doctor records only from Supabase at runtime.
+
+## Local account functionality
+
+This version includes registration, login, logout and a client-side booking route guard. Register with test name, phone, email and a unique test password of at least 8 characters. Any valid email format is accepted; ownership is not verified. Account profile details and a salted PBKDF2 password verifier are stored in localStorage, never the plaintext password. The session is also stored locally. Account data stays in the current browser; do not enter real patient data or a password used on another service.
+
+This is not secure backend authentication: browser storage and UI route guards can be modified by the user. For an actual service, use backend-backed authentication and authorization.
