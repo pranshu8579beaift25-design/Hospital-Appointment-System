@@ -1,4 +1,36 @@
-[
+-- MediBook academic demonstration data only; no patient records.
+begin;
+
+create table if not exists public.medibook_doctors (
+  "id" integer primary key,
+  "display_order" integer not null,
+  "name" text not null,
+  "specialization" text not null,
+  "hospital" text not null,
+  "location" text not null,
+  "experience" text not null,
+  "qualification" text not null,
+  "rating" numeric not null,
+  "consultationFee" integer not null,
+  "hospitalPhone" text not null,
+  "bio" text not null,
+  "image" text not null,
+  "address" text not null,
+  "availableDays" text[] not null,
+  "timeSlots" text[] not null
+);
+
+alter table public.medibook_doctors enable row level security;
+revoke all privileges on table public.medibook_doctors from public, anon, authenticated;
+grant select on table public.medibook_doctors to anon, authenticated;
+
+drop policy if exists "Read demo doctors" on public.medibook_doctors;
+create policy "Read demo doctors" on public.medibook_doctors
+  for select to anon, authenticated using (true);
+
+insert into public.medibook_doctors ("id", "display_order", "name", "specialization", "hospital", "location", "experience", "qualification", "rating", "consultationFee", "hospitalPhone", "bio", "image", "address", "availableDays", "timeSlots")
+select "id", "display_order", "name", "specialization", "hospital", "location", "experience", "qualification", "rating", "consultationFee", "hospitalPhone", "bio", "image", "address", "availableDays", "timeSlots"
+from jsonb_to_recordset($medibook$[
   {
     "id": 1,
     "name": "Dr. Aarav Sharma",
@@ -22,7 +54,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 1
   },
   {
     "id": 2,
@@ -47,7 +80,8 @@
       "10:00 AM - 11:00 AM",
       "01:00 PM - 02:00 PM",
       "04:00 PM - 05:00 PM"
-    ]
+    ],
+    "display_order": 2
   },
   {
     "id": 3,
@@ -71,7 +105,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 3
   },
   {
     "id": 4,
@@ -95,7 +130,8 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 4
   },
   {
     "id": 5,
@@ -119,7 +155,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 5
   },
   {
     "id": 6,
@@ -144,7 +181,8 @@
       "10:00 AM - 11:00 AM",
       "01:00 PM - 02:00 PM",
       "04:00 PM - 05:00 PM"
-    ]
+    ],
+    "display_order": 6
   },
   {
     "id": 7,
@@ -169,7 +207,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 7
   },
   {
     "id": 8,
@@ -193,7 +232,8 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 8
   },
   {
     "id": 9,
@@ -217,7 +257,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 9
   },
   {
     "id": 10,
@@ -233,8 +274,16 @@
     "bio": "Expert in cataract and LASIK surgeries.",
     "image": "https://insider.wellnesshospitals.co.in/files/dr.korem%20anusha.png",
     "address": "Old Airport Road, Bengaluru - 560017",
-    "availableDays": ["Tuesday", "Friday"],
-    "timeSlots": ["10:00 AM - 11:00 AM", "01:00 PM - 02:00 PM", "04:00 PM - 05:00 PM"]
+    "availableDays": [
+      "Tuesday",
+      "Friday"
+    ],
+    "timeSlots": [
+      "10:00 AM - 11:00 AM",
+      "01:00 PM - 02:00 PM",
+      "04:00 PM - 05:00 PM"
+    ],
+    "display_order": 10
   },
   {
     "id": 12,
@@ -259,7 +308,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 11
   },
   {
     "id": 13,
@@ -284,7 +334,8 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 12
   },
   {
     "id": 14,
@@ -308,7 +359,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 13
   },
   {
     "id": 15,
@@ -332,7 +384,8 @@
       "10:00 AM - 11:00 AM",
       "01:00 PM - 02:00 PM",
       "04:00 PM - 05:00 PM"
-    ]
+    ],
+    "display_order": 14
   },
   {
     "id": 16,
@@ -356,7 +409,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 15
   },
   {
     "id": 17,
@@ -381,7 +435,8 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 16
   },
   {
     "id": 18,
@@ -406,7 +461,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 17
   },
   {
     "id": 19,
@@ -430,7 +486,8 @@
       "10:00 AM - 11:00 AM",
       "01:00 PM - 02:00 PM",
       "04:00 PM - 05:00 PM"
-    ]
+    ],
+    "display_order": 18
   },
   {
     "id": 20,
@@ -454,7 +511,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 19
   },
   {
     "id": 21,
@@ -478,7 +536,8 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 20
   },
   {
     "id": 22,
@@ -503,7 +562,8 @@
       "09:00 AM - 10:00 AM",
       "11:00 AM - 12:00 PM",
       "03:00 PM - 04:00 PM"
-    ]
+    ],
+    "display_order": 21
   },
   {
     "id": 23,
@@ -528,7 +588,8 @@
       "10:00 AM - 11:00 AM",
       "01:00 PM - 02:00 PM",
       "04:00 PM - 05:00 PM"
-    ]
+    ],
+    "display_order": 22
   },
   {
     "id": 24,
@@ -552,7 +613,8 @@
       "08:00 AM - 09:00 AM",
       "12:00 PM - 01:00 PM",
       "05:00 PM - 06:00 PM"
-    ]
+    ],
+    "display_order": 23
   },
   {
     "id": 11,
@@ -576,9 +638,28 @@
       "11:00 AM - 12:00 PM",
       "02:00 PM - 03:00 PM",
       "06:00 PM - 07:00 PM"
-    ]
+    ],
+    "display_order": 24
   }
-]
+]$medibook$::jsonb)
+as records("id" integer, "display_order" integer, "name" text, "specialization" text, "hospital" text, "location" text, "experience" text, "qualification" text, "rating" numeric, "consultationFee" integer, "hospitalPhone" text, "bio" text, "image" text, "address" text, "availableDays" text[], "timeSlots" text[])
+on conflict (id) do update set
+  "display_order" = excluded."display_order",
+  "name" = excluded."name",
+  "specialization" = excluded."specialization",
+  "hospital" = excluded."hospital",
+  "location" = excluded."location",
+  "experience" = excluded."experience",
+  "qualification" = excluded."qualification",
+  "rating" = excluded."rating",
+  "consultationFee" = excluded."consultationFee",
+  "hospitalPhone" = excluded."hospitalPhone",
+  "bio" = excluded."bio",
+  "image" = excluded."image",
+  "address" = excluded."address",
+  "availableDays" = excluded."availableDays",
+  "timeSlots" = excluded."timeSlots";
 
+commit;
 
-
+select count(*) as doctor_count from public.medibook_doctors;

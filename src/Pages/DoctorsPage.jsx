@@ -2,7 +2,7 @@ import "./DoctorsPage.css";
 import Doctors from "../components/Doctors";
 import { useSearchParams } from "react-router-dom";
 
-function DoctorsPage() {
+function DoctorsPage({ doctorState }) {
     const [searchParams] = useSearchParams();
     const search = searchParams.get("search") || "";
     return (
@@ -24,7 +24,7 @@ function DoctorsPage() {
                 )}
 
             <div className="doc-section">
-                <Doctors search={search}/>
+                <Doctors doctorState={doctorState} search={search}/>
             </div>
 
         </div>

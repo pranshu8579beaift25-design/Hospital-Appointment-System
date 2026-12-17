@@ -1,14 +1,12 @@
 import "./Doctors.css"
 import DoctorCard from "./DoctorCard"
-import { useEffect, useState } from "react"
 
-function Doctors({limit, department, search}){
+function Doctors({limit, department, search, doctorState}){
 
-    const [Data, setDoctors] = useState([]);
+    const { Data, loading, error } = doctorState;
 
-    useEffect(() => {
-        fetch("/doctors.json").then(response => response.json()).then(Data => setDoctors(Data))
-    })
+    if (loading) return <p className="doctor-api-status" role="status">Loading doctors...</p>;
+    if (error) return <p className="doctor-api-status" role="alert">{error}</p>;
 
     let totalDocs = Data;
 
@@ -23,7 +21,7 @@ function Doctors({limit, department, search}){
         doc.hospital.toLocaleLowerCase().includes(search.toLowerCase()));}
 
     if(limit){
-        totalDocs = Data.slice(0,limit);
+        totalDocs = totalDocs.slice(0,limit);
     }
 
     return(
