@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom"
 import Doctors from "../components/Doctors"
 
 
-function DepartmentPage(){
+function DepartmentPage({ doctorState }){
     const {department} = useParams();
 
     return(
@@ -15,7 +15,7 @@ function DepartmentPage(){
 
             </div>
             
-            <Doctors department={department}/>
+            <Doctors doctorState={doctorState} department={department}/>
         </div>
     )
 

@@ -1,13 +1,12 @@
 import "./Doctors.css"
 import DoctorCard from "./DoctorCard"
-import useDoctors from "../hooks/useDoctors"
 
-function Doctors({limit, department, search}){
+function Doctors({limit, department, search, doctorState}){
 
-    const { Data, loading, error } = useDoctors();
+    const { Data, loading, error } = doctorState;
 
-    if (loading) return <p role="status">Loading doctors...</p>;
-    if (error) return <p role="alert">{error}</p>;
+    if (loading) return <p className="doctor-api-status" role="status">Loading doctors...</p>;
+    if (error) return <p className="doctor-api-status" role="alert">{error}</p>;
 
     let totalDocs = Data;
 

@@ -61,3 +61,13 @@ body{
 .no-results p {
     font-size: 16px;
 }
+
+/* Reserve space during the initial API request to avoid footer jumps. */
+.doctor-api-status {
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 24px;
+    color: var(--secondary-color);
+}

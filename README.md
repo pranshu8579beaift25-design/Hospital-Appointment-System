@@ -1,5 +1,11 @@
 # MediBook - Hospital Appointment System
 
+## Live Demo
+
+**[Open MediBook — Live Website](https://hospital-appointment-system-7j0w.netlify.app/)**
+
+Hosted on Netlify with the read-only Supabase doctor directory. This demo uses the Supabase integration now merged into `original-project`.
+
 ## About the Project
 
 MediBook is a frontend web application developed using React.js. The main objective of this project is to simplify the process of finding doctors and selecting hospital appointments through a user-friendly interface.
@@ -73,4 +79,6 @@ This version focuses on frontend development. Doctor information is retrieved us
 
 The publishable key is intended for use in the browser. Never use the database password, secret key or service-role key in React. Row-level security permits public SELECT only; the browser cannot modify doctor records.
 
-The reusable `useDoctors` hook uses JavaScript `fetch()`, `useEffect`, `useState`, and conditional rendering. The existing doctor list, profile and appointment form receive data from the API. The login and appointment forms remain frontend-only demonstrations; no personal or patient information is sent to Supabase.
+The reusable `useDoctors` hook uses JavaScript `fetch()`, `useEffect`, `useState`, and conditional rendering. App calls the hook once per mount and passes its state to the doctor list, profile and appointment form using props. This is lifting state up: client-side navigation reuses the fetched records in memory; refreshing the browser fetches them again. The login and appointment forms remain frontend-only demonstrations; no personal or patient information is sent to Supabase.
+
+The previous local `doctors.json` files have been removed from this API branch. The SQL setup script retains the reproducible demonstration dataset; the application reads doctor records only from Supabase at runtime.
