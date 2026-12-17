@@ -77,6 +77,8 @@ The reusable `useDoctors` hook uses JavaScript `fetch()`, `useEffect`, `useState
 
 The previous local `doctors.json` files have been removed from this API branch. The SQL setup script retains the reproducible demonstration dataset; the application reads doctor records only from Supabase at runtime.
 
-## Demo account trial
+## Local account trial
 
-This experimental branch demonstrates state and localStorage, not secure authentication. Register a sample address such as `student@example.com` using the public code `1234`. Sign out and sign back in with that same sample address and code. Booking routes redirect to the demo login and return to the selected doctor on success. LocalStorage contains only sample addresses and the current sample session; it never stores a password or patient data. Anyone with browser access can modify the demo state. For real sign-in and authorization, implement backend-backed authentication.
+This experimental branch includes registration, login, logout and a client-side booking route guard. Register with test name, phone, email and a unique test password of at least 8 characters. Any valid email format is accepted; ownership is not verified. Account profile details and a salted PBKDF2 password verifier are stored in localStorage, never the plaintext password. The session is also stored locally. Account data stays in the current browser; do not enter real patient data or a password used on another service.
+
+This is not secure backend authentication: browser storage and UI route guards can be modified by the user. For an actual service, use backend-backed authentication and authorization. Existing accounts created using the old public demo code are not migrated; register a new test account.
