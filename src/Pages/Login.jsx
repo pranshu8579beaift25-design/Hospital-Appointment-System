@@ -1,55 +1,85 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { DEMO_CODE, startDemoSession } from "../utils/demoAuth";
+import { startDemoSession } from "../utils/demoAuth";
 import "./Login.css";
 
 function Login({ signup = false, onLogin }) {
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
     const [email, setEmail] = useState("");
-    const [code, setCode] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
+    const [busy, setBusy] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+        if (busy) return;
         setError("");
+        if (signup && password !== confirmPassword) {
+            setError("Passwords do not match.");
+            return;
+        }
+        setBusy(true);
         try {
-            const account = startDemoSession(email, code, signup);
+            const account = await startDemoSession(email, password, signup, { name, phone });
             onLogin(account);
             const from = location.state?.from;
             navigate(typeof from === "string" && /^\/book\/\d+$/.test(from) ? from : "/", { replace: true });
         } catch (err) {
-            setError(err.message || "Could not save the demo session.");
+            setError(err.message || "Unable to continue. Please try again.");
+        } finally {
+            setBusy(false);
         }
     }
 
     return (
         <div className="login-container">
-            <div className="login-card">
-                <div className="login-name">
-                    <h1>🏥 MediBook</h1>
+            <div className="account-panel">
+                <div className={`login-card ${signup ? "signup-card" : ""}`}>
+                    <div className="login-name"><h1>MediBook</h1></div>
+                    <div className="login-heading">
+                        <h2>{signup ? "Create an account" : "Welcome back"}</h2>
+                        <p>{signup ? "Register to book an appointment" : "Sign in to your account"}</p>
+                    </div>
+                    <form className="login-form" onSubmit={handleSubmit}>
+                        <div className={signup ? "signup-fields" : "login-fields"}>
+                            {signup && (
+                                <>
+                                    <div className="login-group">
+                                        <label htmlFor="account-name">Full Name</label>
+                                        <input id="account-name" type="text" placeholder="Enter full name" value={name} onChange={e => setName(e.target.value)} required minLength={2} maxLength={80} autoComplete="off" />
+                                    </div>
+                                    <div className="login-group">
+                                        <label htmlFor="account-phone">Phone Number</label>
+                                        <input id="account-phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" title="Enter a 10-digit phone number" placeholder="10-digit phone number" value={phone} onChange={e => setPhone(e.target.value)} maxLength={10} required autoComplete="off" />
+                                    </div>
+                                </>
+                            )}
+                            <div className="login-group full-field">
+                                <label htmlFor="account-email">Email Address</label>
+                                <input id="account-email" type="email" placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="off" />
+                            </div>
+                            <div className="login-group">
+                                <label htmlFor="account-password">Password</label>
+                                <input id="account-password" type="password" placeholder={signup ? "At least 8 characters" : "Enter your password"} value={password} onChange={e => setPassword(e.target.value)} required minLength={signup ? 8 : undefined} maxLength={128} autoComplete="off" />
+                            </div>
+                            {signup && <div className="login-group">
+                                <label htmlFor="confirm-password">Confirm Password</label>
+                                <input id="confirm-password" type="password" placeholder="Re-enter password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required minLength={8} maxLength={128} autoComplete="off" />
+                            </div>}
+                        </div>
+                        {error && <p className="demo-auth-error" role="alert">{error}</p>}
+                        <button type="submit" className="login-btn1" disabled={busy}>{busy ? "Please wait..." : signup ? "Create Account" : "Login"}</button>
+                        <div className="register-link">
+                            {signup ? <p>Already have an account? <Link to="/login" state={location.state}>Login</Link></p>
+                                : <p>Don't have an account? <Link to="/signup" state={location.state}>Sign up</Link></p>}
+                        </div>
+                    </form>
                 </div>
-                <div className="login-heading">
-                    <h2>{signup ? "Create Demo Account" : "Welcome Back"}</h2>
-                    <p>{signup ? "Register to try the booking demo" : "Sign in to continue booking"}</p>
-                </div>
-                <p className="demo-auth-note">Academic demo only. Use an @example.com email and the public code {DEMO_CODE}. Do not enter real credentials.</p>
-                <form className="login-form" onSubmit={handleSubmit}>
-                    <div className="login-group">
-                        <label htmlFor="demo-email">Demo Email Address</label>
-                        <input id="demo-email" type="email" placeholder="student@example.com" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="off" />
-                    </div>
-                    <div className="login-group">
-                        <label htmlFor="demo-code">Demo access code</label>
-                        <input id="demo-code" type="text" inputMode="numeric" autoComplete="off" placeholder="1234" value={code} onChange={e => setCode(e.target.value)} maxLength={4} required />
-                    </div>
-                    {error && <p className="demo-auth-error" role="alert">{error}</p>}
-                    <button type="submit" className="login-btn1">{signup ? "Register" : "Login"}</button>
-                    <div className="register-link">
-                        {signup ? <p>Already have a demo account? <Link to="/login" state={location.state}>Login</Link></p>
-                            : <p>Don't have a demo account? <Link to="/signup" state={location.state}>Register</Link></p>}
-                    </div>
-                </form>
+                <p className="local-account-note">Academic prototype · Accounts stay in this browser. Use test information and a unique test password.</p>
             </div>
         </div>
     );
