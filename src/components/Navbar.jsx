@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useRef, useEffect } from "react";
 
-function Navbar() {
+function Navbar({ demoUser, onLogout }) {
     const departments = [
     "Cardiologist",
     "Neurologist",
@@ -92,7 +92,7 @@ function Navbar() {
                         <li><Link to="/about">About</Link></li>
                         <li><Link to="/contact">Contact</Link></li>
                     </ul>
-                    <Link to="/login" className="mobile-login-1">Login</Link>
+                    {demoUser ? <button type="button" className="mobile-login-1" onClick={() => { onLogout(); setMenuOpen(false); }}>Logout</button> : <Link to="/login" className="mobile-login-1">Login</Link>}
                 </div>
 
                 <div className="nav-actions">
@@ -110,7 +110,7 @@ function Navbar() {
                     </div>
 
                     <div className="login-btn">
-                        <Link to="/login">Login</Link>
+                        {demoUser ? <button type="button" onClick={onLogout}>Logout</button> : <Link to="/login">Login</Link>}
                     </div>
                 </div>
 
