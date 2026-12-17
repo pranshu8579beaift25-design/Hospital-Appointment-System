@@ -157,3 +157,18 @@
     justify-content: space-between;
     margin-bottom: 10px;
 }
+
+.demo-auth-note {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #eff6ff;
+    border-radius: 8px;
+}
+.demo-auth-error {
+    color: #b91c1c;
+    margin: 0 0 16px;
+    font-size: 14px;
+}
