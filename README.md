@@ -1,5 +1,11 @@
 # MediBook - Hospital Appointment System
 
+## Live Demo
+
+**[Open MediBook — Live Website](https://hospital-appointment-system-7j0w.netlify.app/)**
+
+Hosted on Netlify with the read-only Supabase doctor directory. This demo uses the Supabase integration now merged into `original-project`.
+
 ## About the Project
 
 MediBook is a frontend web application developed using React.js. The main objective of this project is to simplify the process of finding doctors and selecting hospital appointments through a user-friendly interface.
