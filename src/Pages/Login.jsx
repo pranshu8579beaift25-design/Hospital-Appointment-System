@@ -79,7 +79,6 @@ function Login({ signup = false, onLogin }) {
                         </div>
                     </form>
                 </div>
-                <p className="local-account-note">Academic prototype · Accounts stay in this browser. Use test information and a unique test password.</p>
             </div>
         </div>
     );
